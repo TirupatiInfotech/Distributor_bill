@@ -20,13 +20,19 @@
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
     .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: #0f766e; }
+    .form-group input:focus { outline: none; border-color: #0f766e; }
 
-    .btn { background: #0f766e; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn { background: #0f766e; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn:hover { background: #115e59; }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-danger { background: #dc2626; }
     .btn-danger:hover { background: #b91c1c; }
+    .btn-success { background: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-wa:hover { background: #1ebe57; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-blue:hover { background: #1d4ed8; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
     .msg-box { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; }
@@ -37,24 +43,33 @@
     .dashboard { display: none; }
     .topbar { background: #0f766e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     .topbar h1 { font-size: 20px; }
-    .topbar .dist-meta { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-    .nav-tabs { background: #fff; display: flex; gap: 6px; padding: 10px 24px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
-    .nav-btn { background: #f1f5f9; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: #475569; cursor: pointer; font-size: 14px; }
-    .nav-btn.active { background: #0f766e; color: #fff; }
+    .topbar .meta { font-size: 12px; opacity: 0.9; margin-top: 2px; }
 
-    .container { max-width: 1150px; margin: 22px auto; padding: 0 16px; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .link-bar { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: 13px; }
+    .link-bar code { background: #fff; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; color: #0f766e; font-weight: 600; word-break: break-all; }
+
+    .nav-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav-tab { padding: 10px 18px; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; font-weight: 600; color: #475569; cursor: pointer; font-size: 14px; }
+    .nav-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+
     .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    .card h3 { color: #0f766e; margin-bottom: 14px; font-size: 18px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+    .card h3 { color: #0f766e; margin-bottom: 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #f8fafc; color: #334155; font-weight: 600; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; color: #334155; font-weight: 600; white-space: nowrap; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-pending { background: #fef3c7; color: #92400e; }
-    .badge-approved, .badge-active, .badge-completed, .badge-dispatched { background: #dcfce7; color: #166534; }
-    .share-link { background: #f0fdfa; border: 1px dashed #0f766e; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; font-size: 13px; }
+    .badge-approved, .badge-paid, .badge-completed { background: #dcfce7; color: #166534; }
+    .badge-unpaid { background: #fee2e2; color: #991b1b; }
+    .badge-dispatched { background: #dbeafe; color: #1e40af; }
+    .badge-method { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
   </style>
 </head>
 <body>
@@ -62,8 +77,8 @@
   <!-- ================= AUTH SECTION ================= -->
   <div id="authSection" class="auth-wrapper">
     <div class="auth-card">
-      <h2>💊 B2B Pharma SaaS</h2>
-      <p class="subtitle">डिस्ट्रिब्युटर अ‍ॅडमिन लॉगिन / नोंदणी</p>
+      <h2>🏥 डिस्ट्रिब्युटर अ‍ॅडमिन</h2>
+      <p class="subtitle">B2B Pharma SaaS Control Panel</p>
 
       <div class="tabs">
         <button type="button" class="tab-btn active" id="tabLogin">लॉगिन</button>
@@ -72,51 +87,43 @@
 
       <div id="authMsg" class="msg-box"></div>
 
-      <!-- Login Form -->
+      <!-- Login Box -->
       <div id="loginForm">
         <div class="form-group">
-          <label for="loginId">डिस्ट्रिब्युटर कोड किंवा मोबाईल नंबर</label>
-          <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" autocomplete="username" required />
+          <label for="loginCode">डिस्ट्रिब्युटर कोड किंवा मोबाईल</label>
+          <input type="text" id="loginCode" placeholder="उदा. DIST01" />
         </div>
         <div class="form-group">
           <label for="loginPass">पासवर्ड</label>
-          <input type="password" id="loginPass" placeholder="पासवर्ड टाका" autocomplete="current-password" required />
+          <input type="password" id="loginPass" placeholder="पासवर्ड टाका" />
         </div>
         <button type="button" id="loginBtn" class="btn" style="width:100%;">लॉगिन करा</button>
       </div>
 
-      <!-- Register Form -->
-      <form id="registerForm" style="display:none;">
+      <!-- Register Box -->
+      <div id="registerForm" style="display:none;">
         <div class="form-group">
-          <label>बिझनेस / फर्मचे नाव</label>
-          <input type="text" id="regBusiness" placeholder="उदा. Tirupati Pharma Distributors" required />
+          <label for="regName">एजन्सी / कंपनीचे नाव</label>
+          <input type="text" id="regName" placeholder="उदा. Tirupati Pharma Distributors" />
         </div>
         <div class="form-group">
-          <label>मालकाचे नाव</label>
-          <input type="text" id="regOwner" placeholder="पूर्ण नाव" />
+          <label for="regCode">डिस्ट्रिब्युटर कोड</label>
+          <input type="text" id="regCode" placeholder="उदा. DIST02" />
         </div>
         <div class="form-group">
-          <label>मोबाईल नंबर</label>
-          <input type="text" id="regMobile" placeholder="10 अंकी मोबाईल नंबर" required />
+          <label for="regMobile">मोबाईल नंबर (WhatsApp)</label>
+          <input type="text" id="regMobile" placeholder="10 अंकी मोबाईल नंबर" />
         </div>
         <div class="form-group">
-          <label>पत्ता</label>
-          <input type="text" id="regAddress" placeholder="शहर / पत्ता" />
+          <label for="regUpi">UPI ID (Zero-Commission पेमेंटसाठी)</label>
+          <input type="text" id="regUpi" placeholder="उदा. 9876543210@ybl" />
         </div>
         <div class="form-group">
-          <label>ड्रग लायसन्स नंबर</label>
-          <input type="text" id="regDl" placeholder="उदा. DL-MH-12345" />
+          <label for="regPass">पासवर्ड</label>
+          <input type="password" id="regPass" placeholder="पासवर्ड तयार करा" />
         </div>
-        <div class="form-group">
-          <label>डिस्ट्रिब्युटर कोड (इंग्रजीत, स्पेसशिवाय)</label>
-          <input type="text" id="regCode" placeholder="उदा. DIST02" required />
-        </div>
-        <div class="form-group">
-          <label>पासवर्ड</label>
-          <input type="password" id="regPass" placeholder="पासवर्ड सेट करा" autocomplete="new-password" required />
-        </div>
-        <button type="submit" id="regBtn" class="btn" style="width:100%;">नोंदणी करा</button>
-      </form>
+        <button type="button" id="regBtn" class="btn" style="width:100%;">नोंदणी करा</button>
+      </div>
     </div>
   </div>
 
@@ -124,146 +131,168 @@
   <div id="dashboardSection" class="dashboard">
     <div class="topbar">
       <div>
-        <h1 id="distBusinessTitle">Pharma Distributor</h1>
-        <div class="dist-meta" id="distMetaInfo">Code: - | Mobile: -</div>
+        <h1 id="distTitle">Distributor Admin</h1>
+        <div class="meta" id="distMeta">Code: - | Mobile: - | UPI: -</div>
       </div>
       <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">लॉगआउट</button>
     </div>
 
-    <div class="nav-tabs">
-      <button type="button" class="nav-btn active" data-tab="ordersTab">📦 ऑर्डर्स</button>
-      <button type="button" class="nav-btn" data-tab="retailersTab">🏪 रिटेलर्स</button>
-      <button type="button" class="nav-btn" data-tab="productsTab">💊 प्रॉडक्ट्स</button>
-    </div>
-
     <div class="container">
-      <div class="share-link">
+      <div class="link-bar">
         <div>
-          <strong>तुमची रिटेलर पोर्टल लिंक:</strong>
-          <span id="retailerPortalLink" style="color:#0f766e; word-break:break-all;"></span>
+          तुमची रिटेलर पोर्टल लिंक:
+          <code id="retailerLinkText">-</code>
         </div>
         <button type="button" id="copyLinkBtn" class="btn btn-sm">कॉपी करा</button>
       </div>
 
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab active" data-tab="ordersTab">📦 ऑर्डर्स</button>
+        <button type="button" class="nav-tab" data-tab="retailersTab">🏪 रिटेलर्स</button>
+        <button type="button" class="nav-tab" data-tab="productsTab">💊 प्रॉडक्ट्स</button>
+      </div>
+
       <!-- Orders Tab -->
-      <div id="ordersTab" class="card">
-        <h3>📦 आलेल्या ऑर्डर्स</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Order No</th>
-                <th>मेडिकल स्टोअर</th>
-                <th>मोबाईल</th>
-                <th>रक्कम (₹)</th>
-                <th>स्टेटस</th>
-                <th>अपडेट</th>
-              </tr>
-            </thead>
-            <tbody id="ordersTableBody">
-              <tr><td colspan="6">लोड होत आहे...</td></tr>
-            </tbody>
-          </table>
+      <div id="ordersTab" class="tab-panel">
+        <div class="card">
+          <h3>
+            <span>📦 आलेल्या ऑर्डर्स</span>
+            <button type="button" class="btn btn-sm" id="refreshOrdersBtn">रिफ्रेश</button>
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>मेडिकल स्टोअर</th>
+                  <th>मोबाईल</th>
+                  <th>औषधे (Items)</th>
+                  <th>रक्कम</th>
+                  <th>पेमेंट प्रकार</th>
+                  <th>पेमेंट स्टेटस</th>
+                  <th>ऑर्डर स्टेटस</th>
+                  <th>कृती (Actions)</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="9">लोड होत आहे...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <!-- Retailers Tab -->
-      <div id="retailersTab" class="card" style="display:none;">
-        <h3>🏪 रिटेलर्स (मेडिकल स्टोअर्स)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>स्टोअर नाव</th>
-                <th>मालक</th>
-                <th>मोबाईल</th>
-                <th>DL No</th>
-                <th>कोड / पासवर्ड</th>
-                <th>स्टेटस</th>
-                <th>कृती</th>
-              </tr>
-            </thead>
-            <tbody id="retailersTableBody">
-              <tr><td colspan="7">लोड होत आहे...</td></tr>
-            </tbody>
-          </table>
+      <div id="retailersTab" class="tab-panel" style="display:none;">
+        <div class="card">
+          <h3>
+            <span>🏪 रिटेलर्स (मेडिकल स्टोअर्स)</span>
+            <button type="button" class="btn btn-sm" id="refreshRetailersBtn">रिफ्रेश</button>
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>स्टोअर नाव</th>
+                  <th>मालक</th>
+                  <th>मोबाईल</th>
+                  <th>DL No</th>
+                  <th>कोड / पासवर्ड</th>
+                  <th>स्टेटस</th>
+                  <th>कृती</th>
+                </tr>
+              </thead>
+              <tbody id="retailersTableBody">
+                <tr><td colspan="7">लोड होत आहे...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <!-- Products Tab -->
-      <div id="productsTab" class="card" style="display:none;">
-        <h3>➕ नवीन प्रॉडक्ट जोडा</h3>
-        <div class="grid-form" style="margin-bottom:20px;">
-          <div class="form-group">
-            <label>औषधाचे नाव</label>
-            <input type="text" id="prodName" placeholder="उदा. Dolo 650" />
-          </div>
-          <div class="form-group">
-            <label>कंपनी</label>
-            <input type="text" id="prodCompany" placeholder="उदा. Micro Labs" />
-          </div>
-          <div class="form-group">
-            <label>पॅकिंग</label>
-            <input type="text" id="prodPacking" placeholder="उदा. 15 Tabs" />
-          </div>
-          <div class="form-group">
-            <label>MRP (₹)</label>
-            <input type="number" step="0.01" id="prodMrp" placeholder="30" />
-          </div>
-          <div class="form-group">
-            <label>PTR (₹)</label>
-            <input type="number" step="0.01" id="prodPtr" placeholder="22" />
-          </div>
-          <div class="form-group">
-            <label>स्कीम</label>
-            <input type="text" id="prodScheme" placeholder="उदा. 10+1" />
-          </div>
-          <div class="form-group">
-            <button type="button" id="addProdBtn" class="btn" style="width:100%;">सेव्ह करा</button>
+      <div id="productsTab" class="tab-panel" style="display:none;">
+        <div class="card">
+          <h3>➕ नवीन प्रॉडक्ट जोडा</h3>
+          <div id="prodMsg" class="msg-box"></div>
+          <div class="grid-form">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>औषधाचे नाव</label>
+              <input type="text" id="prodName" placeholder="उदा. Dolo 650" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>कंपनी</label>
+              <input type="text" id="prodCompany" placeholder="उदा. Micro Labs" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>पॅकिंग</label>
+              <input type="text" id="prodPacking" placeholder="उदा. 15 Tabs" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>MRP (₹)</label>
+              <input type="number" step="0.01" id="prodMrp" placeholder="35" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>PTR (₹)</label>
+              <input type="number" step="0.01" id="prodPtr" placeholder="25" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>स्कीम</label>
+              <input type="text" id="prodScheme" placeholder="उदा. 10+1" />
+            </div>
+            <div>
+              <button type="button" id="addProdBtn" class="btn" style="width:100%;">सेव्ह करा</button>
+            </div>
           </div>
         </div>
 
-        <h3>💊 तुमची प्रॉडक्ट यादी</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>नाव</th>
-                <th>कंपनी</th>
-                <th>पॅकिंग</th>
-                <th>MRP</th>
-                <th>PTR</th>
-                <th>स्कीम</th>
-                <th>स्टॉक</th>
-              </tr>
-            </thead>
-            <tbody id="productsTableBody">
-              <tr><td colspan="7">लोड होत आहे...</td></tr>
-            </tbody>
-          </table>
+        <div class="card">
+          <h3>💊 सध्याची औषधे</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>नाव</th>
+                  <th>कंपनी</th>
+                  <th>पॅकिंग</th>
+                  <th>MRP</th>
+                  <th>PTR</th>
+                  <th>स्कीम</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr><td colspan="6">लोड होत आहे...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
-  </div> 
+  </div>
 
   <script>
     const API_URL = 'https://pharma-api-lilac.vercel.app';
-    let currentDistributor = null;
+    let currentDist = null;
+    let allOrders = [];
 
-    function showMsg(text, isError) {
-      const box = document.getElementById('authMsg');
-      box.textContent = text;
-      box.className = 'msg-box ' + (isError ? 'msg-error' : 'msg-success');
+    function showMsg(id, text, isError) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'msg-box ' + (isError ? 'msg-error' : 'msg-success');
     }
 
-    function clearMsg() {
-      const box = document.getElementById('authMsg');
-      box.textContent = '';
-      box.className = 'msg-box';
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.textContent = '';
+      el.className = 'msg-box';
+    }
+
+    function getDistUpi() {
+      return (currentDist && currentDist.upi_id) ? currentDist.upi_id : '9876543210@upi';
     }
 
     function switchAuthTab(tab) {
-      clearMsg();
+      clearMsg('authMsg');
       const isLogin = tab === 'login';
       document.getElementById('tabLogin').classList.toggle('active', isLogin);
       document.getElementById('tabRegister').classList.toggle('active', !isLogin);
@@ -271,82 +300,69 @@
       document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
     }
 
-    async function handleLogin(e) {
-      if (e) e.preventDefault();
-      clearMsg();
-      const login_id = document.getElementById('loginId').value.trim();
+    async function handleLogin() {
+      clearMsg('authMsg');
+      const login_id = document.getElementById('loginCode').value.trim();
       const password = document.getElementById('loginPass').value.trim();
-
       if (!login_id || !password) {
-        showMsg('कृपया डिस्ट्रिब्युटर कोड/मोबाईल आणि पासवर्ड दोन्ही टाका.', true);
+        showMsg('authMsg', 'कृपया कोड/मोबाईल आणि पासवर्ड टाका.', true);
         return;
       }
-
       const btn = document.getElementById('loginBtn');
       btn.disabled = true;
       btn.textContent = 'लॉगिन होत आहे...';
-
       try {
-        const res = await fetch(API_URL + '/api/distributors/login', {
+        const res = await fetch(API_URL + '/api/admin/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ login_id: login_id, password: password })
+          body: JSON.stringify({ distributor_code: login_id, login_id: login_id, password: password })
         });
         const data = await res.json();
-
         if (!res.ok || !data.success) {
-          showMsg(data.error || 'लॉगिन अयशस्वी झाले!', true);
+          showMsg('authMsg', data.error || 'लॉगिन अयशस्वी!', true);
         } else {
-          currentDistributor = data.distributor;
-          localStorage.setItem('pharma_distributor', JSON.stringify(currentDistributor));
+          currentDist = data.distributor;
+          localStorage.setItem('pharma_admin', JSON.stringify(currentDist));
           openDashboard();
         }
       } catch (err) {
-        showMsg('सर्व्हरशी संपर्क होऊ शकला नाही: ' + err.message, true);
+        showMsg('authMsg', 'सर्व्हर एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'लॉगिन करा';
       }
     }
 
-    async function handleRegister(e) {
-      if (e) e.preventDefault();
-      clearMsg();
+    async function handleRegister() {
+      clearMsg('authMsg');
       const payload = {
-        business_name: document.getElementById('regBusiness').value.trim(),
-        owner_name: document.getElementById('regOwner').value.trim(),
-        mobile: document.getElementById('regMobile').value.trim(),
-        address: document.getElementById('regAddress').value.trim(),
-        drug_license_no: document.getElementById('regDl').value.trim(),
+        name: document.getElementById('regName').value.trim(),
         distributor_code: document.getElementById('regCode').value.trim().toUpperCase(),
+        mobile: document.getElementById('regMobile').value.trim(),
+        upi_id: document.getElementById('regUpi').value.trim() || '9876543210@upi',
         password: document.getElementById('regPass').value.trim()
       };
-
-      if (!payload.business_name || !payload.mobile || !payload.distributor_code || !payload.password) {
-        showMsg('कृपया सर्व आवश्यक माहिती भरा.', true);
+      if (!payload.name || !payload.distributor_code || !payload.password) {
+        showMsg('authMsg', 'कृपया नाव, कोड आणि पासवर्ड टाका.', true);
         return;
       }
-
       const btn = document.getElementById('regBtn');
       btn.disabled = true;
       btn.textContent = 'नोंदणी होत आहे...';
-
       try {
-        const res = await fetch(API_URL + '/api/distributors/register', {
+        const res = await fetch(API_URL + '/api/admin/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
-          showMsg(data.error || 'नोंदणी अयशस्वी!', true);
+          showMsg('authMsg', data.error || 'नोंदणी अयशस्वी!', true);
         } else {
-          showMsg('नोंदणी यशस्वी! आता ' + data.distributor.distributor_code + ' ने लॉगिन करा.', false);
-          switchAuthTab('login');
-          document.getElementById('loginId').value = data.distributor.distributor_code;
+          showMsg('authMsg', 'नोंदणी यशस्वी! आता लॉगिन टॅबमधून लॉगिन करा.', false);
         }
       } catch (err) {
-        showMsg('सर्व्हरशी संपर्क होऊ शकला नाही: ' + err.message, true);
+        showMsg('authMsg', 'सर्व्हर एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'नोंदणी करा';
@@ -356,204 +372,299 @@
     function openDashboard() {
       document.getElementById('authSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
-      document.getElementById('distBusinessTitle').textContent = currentDistributor.business_name;
-      document.getElementById('distMetaInfo').textContent =
-        'Code: ' + currentDistributor.distributor_code + ' | Mobile: ' + (currentDistributor.mobile || '-');
-
-      const portalUrl = 'https://tirupatiinfotech.github.io/Distributor_bill/?d=' + encodeURIComponent(currentDistributor.distributor_code);
-      document.getElementById('retailerPortalLink').textContent = portalUrl;
-
+      document.getElementById('distTitle').textContent = currentDist.name || 'Distributor Admin';
+      document.getElementById('distMeta').textContent =
+        'Code: ' + currentDist.distributor_code + ' | Mobile: ' + (currentDist.mobile || '-') + ' | UPI: ' + getDistUpi();
+      const base = window.location.origin + window.location.pathname.replace(/admin\.html$/i, '');
+      const portalUrl = base + '?d=' + encodeURIComponent(currentDist.distributor_code);
+      document.getElementById('retailerLinkText').textContent = portalUrl;
       loadOrders();
       loadRetailers();
       loadProducts();
     }
 
     function logout() {
-      localStorage.removeItem('pharma_distributor');
-      currentDistributor = null;
+      localStorage.removeItem('pharma_admin');
+      currentDist = null;
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('authSection').style.display = 'flex';
-      clearMsg();
+    }
+
+    function parseItems(items) {
+      if (!items) return [];
+      if (Array.isArray(items)) return items;
+      try { return JSON.parse(items); } catch (e) { return []; }
     }
 
     async function loadOrders() {
       const tbody = document.getElementById('ordersTableBody');
       try {
-        const res = await fetch(API_URL + '/api/admin/orders?distributor_id=' + currentDistributor.id);
+        const res = await fetch(API_URL + '/api/admin/orders?distributor_id=' + currentDist.id);
         const data = await res.json();
-        if (!data.success || data.orders.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6">अजून एकही ऑर्डर आलेली नाही.</td></tr>';
+        allOrders = data.orders || [];
+        if (allOrders.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9">अजून एकही ऑर्डर आलेली नाही.</td></tr>';
           return;
         }
-        tbody.innerHTML = data.orders.map(function (o) {
+        tbody.innerHTML = allOrders.map(function (o) {
+          const items = parseItems(o.items);
+          const itemStr = items.map(function (i) { return i.name + ' (x' + i.qty + ')'; }).join(', ') || '-';
+          const pMethod = (o.payment_method || 'UPI').toUpperCase();
+          const pStatus = (o.payment_status || 'UNPAID').toUpperCase();
+          const oStatus = (o.status || 'PENDING').toUpperCase();
+          const pRef = o.payment_ref ? ('<br><small style="color:#64748b;">Ref: ' + o.payment_ref + '</small>') : '';
+
+          const pBadgeClass = pStatus === 'PAID' ? 'badge-paid' : 'badge-unpaid';
+          const oBadgeClass = oStatus === 'COMPLETED' ? 'badge-completed' : (oStatus === 'DISPATCHED' ? 'badge-dispatched' : 'badge-pending');
+
+          const nextStatus = oStatus === 'PENDING' ? 'DISPATCHED' : (oStatus === 'DISPATCHED' ? 'COMPLETED' : '');
+          const cleanMobile = (o.mobile || '').replace(/\D/g, '');
+          const waPhone = cleanMobile.length === 10 ? ('91' + cleanMobile) : cleanMobile;
+          const waMsg = encodeURIComponent(
+            'नमस्कार ' + (o.store_name || '') + ',
+' +
+            'तुमची ऑर्डर #' + o.id + ' (' + (currentDist.name || 'Tirupati Pharma') + ') चे स्टेटस: *' + oStatus + '*
+' +
+            'एकूण रक्कम: ₹' + (o.total_amount || 0) + '
+' +
+            'पेमेंट प्रकार: ' + pMethod + ' | स्टेटस: ' + pStatus + '
+' +
+            'धन्यवाद!'
+          );
+          const waBtn = waPhone ? ('<a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/' + waPhone + '?text=' + waMsg + '">📲 WA</a>') : '';
+
           return '<tr>' +
-            '<td>' + o.order_no + '</td>' +
-            '<td>' + (o.store_name || '-') + '</td>' +
+            '<td>#' + o.id + '</td>' +
+            '<td><b>' + (o.store_name || '-') + '</b></td>' +
             '<td>' + (o.mobile || '-') + '</td>' +
-            '<td>₹' + (o.total_amount || 0) + '</td>' +
-            '<td><span class="badge badge-' + String(o.status || 'pending').toLowerCase() + '">' + o.status + '</span></td>' +
-            '<td><select class="order-status-select" data-id="' + o.id + '">' +
-              '<option value="PENDING"' + (o.status === 'PENDING' ? ' selected' : '') + '>PENDING</option>' +
-              '<option value="DISPATCHED"' + (o.status === 'DISPATCHED' ? ' selected' : '') + '>DISPATCHED</option>' +
-              '<option value="COMPLETED"' + (o.status === 'COMPLETED' ? ' selected' : '') + '>COMPLETED</option>' +
-            '</select></td>' +
+            '<td>' + itemStr + '</td>' +
+            '<td><b>₹' + Number(o.total_amount || 0).toFixed(2) + '</b></td>' +
+            '<td><span class="badge badge-method">' + pMethod + '</span>' + pRef + '</td>' +
+            '<td><span class="badge ' + pBadgeClass + '">' + pStatus + '</span></td>' +
+            '<td><span class="badge ' + oBadgeClass + '">' + oStatus + '</span></td>' +
+            '<td class="actions-cell">' +
+              (pStatus !== 'PAID' ? '<button type="button" class="btn btn-success btn-sm" onclick="markPaid(' + o.id + ')">Mark Paid</button>' : '') +
+              (nextStatus ? '<button type="button" class="btn btn-sm" onclick="updateOrderStatus(' + o.id + ', '' + nextStatus + '')">' + nextStatus + '</button>' : '') +
+              '<button type="button" class="btn btn-blue btn-sm" onclick="printInvoice(' + o.id + ')">🧾 Bill PDF</button>' +
+              waBtn +
+            '</td>' +
           '</tr>';
         }).join('');
-
-        document.querySelectorAll('.order-status-select').forEach(function (sel) {
-          sel.addEventListener('change', function () {
-            updateOrderStatus(this.getAttribute('data-id'), this.value);
-          });
-        });
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="6">ऑर्डर्स लोड करताना एरर आला.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9">ऑर्डर्स लोड करताना एरर आला.</td></tr>';
       }
     }
 
     async function updateOrderStatus(orderId, status) {
-      await fetch(API_URL + '/api/admin/orders/' + orderId + '/status', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: status })
-      });
-      loadOrders();
+      try {
+        const res = await fetch(API_URL + '/api/admin/orders/' + orderId + '/status', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: status })
+        });
+        if (!res.ok) {
+          alert('स्टेटस अपडेट करताना एरर आला.');
+        }
+        loadOrders();
+      } catch (err) {
+        alert('सर्व्हर एरर: ' + err.message);
+      }
+    }
+
+    async function markPaid(orderId) {
+      if (!confirm('हे पेमेंट तुम्हाला बँक खात्यात/रोख मिळाले आहे का? PAID मार्क करायचे का?')) return;
+      try {
+        const res = await fetch(API_URL + '/api/admin/orders/' + orderId + '/payment', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payment_status: 'PAID' })
+        });
+        if (!res.ok) {
+          alert('बॅकएंडमध्ये /api/admin/orders/:id/payment एंडपॉइंट नसल्यास तो अ‍ॅड करावा लागेल.');
+        }
+        loadOrders();
+      } catch (err) {
+        alert('सर्व्हर एरर: ' + err.message);
+      }
+    }
+
+    function printInvoice(orderId) {
+      const o = allOrders.find(function (x) { return String(x.id) === String(orderId); });
+      if (!o) return;
+      const items = parseItems(o.items);
+      const total = Number(o.total_amount || 0);
+      const pMethod = (o.payment_method || 'UPI').toUpperCase();
+      const pStatus = (o.payment_status || 'UNPAID').toUpperCase();
+      const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : new Date().toLocaleString('en-IN');
+
+      const upiId = getDistUpi();
+      const upiLink = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(currentDist.name || 'Pharma Distributor') + '&am=' + total.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Order-' + o.id);
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(upiLink);
+
+      const rowsHtml = items.map(function (i, idx) {
+        const line = (Number(i.ptr || 0) * Number(i.qty || 0));
+        return '<tr><td>' + (idx + 1) + '</td><td>' + i.name + '</td><td style="text-align:center;">' + i.qty + '</td><td style="text-align:right;">₹' + Number(i.ptr || 0).toFixed(2) + '</td><td style="text-align:right;">₹' + line.toFixed(2) + '</td></tr>';
+      }).join('');
+
+      const w = window.open('', '_blank', 'width=800,height=700');
+      w.document.write('<!DOCTYPE html><html><head><title>Invoice #' + o.id + '</title><style>' +
+        'body{font-family:Arial,sans-serif;padding:24px;color:#1e293b;}' +
+        '.hdr{display:flex;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:16px;}' +
+        '.hdr h2{color:#0f766e;margin:0;}' +
+        'table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;}' +
+        'th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}' +
+        'th{background:#f1f5f9;}' +
+        '.tot{text-align:right;font-size:16px;font-weight:bold;margin-top:14px;color:#0f766e;}' +
+        '.footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;border-top:1px dashed #94a3b8;padding-top:14px;}' +
+        '@media print{.no-print{display:none;}}' +
+      '</style></head><body>' +
+        '<div class="hdr"><div><h2>' + (currentDist.name || 'Distributor') + '</h2><div>Code: ' + currentDist.distributor_code + ' | Mob: ' + (currentDist.mobile || '-') + '</div><div>UPI ID: ' + upiId + '</div></div>' +
+        '<div style="text-align:right;"><b>TAX / ORDER INVOICE</b><div>Invoice #: ' + o.id + '</div><div>Date: ' + dateStr + '</div></div></div>' +
+        '<div><b>Billed To:</b> ' + (o.store_name || '-') + '<br>Mobile: ' + (o.mobile || '-') + '<br>Payment Mode: <b>' + pMethod + '</b> | Status: <b>' + pStatus + '</b>' + (o.payment_ref ? (' | Ref: ' + o.payment_ref) : '') + '</div>' +
+        '<table><thead><tr><th>#</th><th>Product Name</th><th style="text-align:center;">Qty</th><th style="text-align:right;">PTR</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '<div class="tot">Grand Total: ₹' + total.toFixed(2) + '</div>' +
+        '<div class="footer">' +
+          '<div>' + (pStatus !== 'PAID' ? '<div><b>Scan to Pay (Zero Commission UPI):</b></div><img src="' + qrUrl + '" alt="UPI QR" style="margin-top:6px;border:1px solid #e2e8f0;padding:4px;"/>' : '<div style="color:#16a34a;font-weight:bold;font-size:18px;">✔ PAYMENT RECEIVED</div>') + '</div>' +
+          '<div style="text-align:right;"><br><br>Authorized Signatory<br><b>' + (currentDist.name || '') + '</b></div>' +
+        '</div>' +
+        '<div class="no-print" style="margin-top:20px;text-align:center;"><button onclick="window.print()" style="padding:10px 20px;background:#0f766e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Print / Save as PDF</button></div>' +
+      '</body></html>');
+      w.document.close();
     }
 
     async function loadRetailers() {
       const tbody = document.getElementById('retailersTableBody');
       try {
-        const res = await fetch(API_URL + '/api/admin/retailers?distributor_id=' + currentDistributor.id);
+        const res = await fetch(API_URL + '/api/admin/retailers?distributor_id=' + currentDist.id);
         const data = await res.json();
-        if (!data.success || data.retailers.length === 0) {
+        const list = data.retailers || [];
+        if (list.length === 0) {
           tbody.innerHTML = '<tr><td colspan="7">अजून एकही रिटेलर नोंदणीकृत नाही.</td></tr>';
           return;
         }
-        tbody.innerHTML = data.retailers.map(function (r) {
-          const code = r.retailer_code || '';
-          const pass = r.password || '';
+        tbody.innerHTML = list.map(function (r) {
+          const st = (r.status || 'PENDING').toUpperCase();
+          const bClass = st === 'APPROVED' ? 'badge-approved' : 'badge-pending';
           return '<tr>' +
-            '<td>' + r.store_name + '</td>' +
+            '<td><b>' + (r.store_name || '-') + '</b></td>' +
             '<td>' + (r.owner_name || '-') + '</td>' +
-            '<td>' + r.mobile + '</td>' +
+            '<td>' + (r.mobile || '-') + '</td>' +
             '<td>' + (r.drug_license_no || '-') + '</td>' +
-            '<td>' + (code ? code + ' / ' + pass : '-') + '</td>' +
-            '<td><span class="badge badge-' + String(r.status || 'pending').toLowerCase() + '">' + r.status + '</span></td>' +
-            '<td><button type="button" class="btn btn-sm approve-ret-btn" data-id="' + r.id + '" data-code="' + (code || ('RET' + r.id)) + '" data-pass="' + (pass || '1234') + '">Approve</button></td>' +
+            '<td>' + (r.retailer_code ? (r.retailer_code + ' / ' + (r.password || '***')) : '-') + '</td>' +
+            '<td><span class="badge ' + bClass + '">' + st + '</span></td>' +
+            '<td>' + (st === 'PENDING' ? '<button type="button" class="btn btn-sm" onclick="approveRetailer(' + r.id + ')">Approve</button>' : '-') + '</td>' +
           '</tr>';
         }).join('');
-
-        document.querySelectorAll('.approve-ret-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            approveRetailer(this.getAttribute('data-id'), this.getAttribute('data-code'), this.getAttribute('data-pass'));
-          });
-        });
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="7">रिटेलर्स लोड करताना एरर आला.</td></tr>';
       }
     }
 
-    async function approveRetailer(id, defaultCode, defaultPass) {
-      const code = prompt('रिटेलर कोड टाका:', defaultCode);
+    async function approveRetailer(id) {
+      const code = prompt('रिटेलरसाठी लॉगिन कोड द्या (उदा. RET1):');
       if (!code) return;
-      const password = prompt('रिटेलर पासवर्ड टाका:', defaultPass);
-      if (!password) return;
-
-      await fetch(API_URL + '/api/admin/retailers/' + id + '/approve', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ retailer_code: code, password: password, status: 'APPROVED' })
-      });
-      loadRetailers();
+      const pass = prompt('रिटेलरसाठी पासवर्ड द्या (उदा. 1234):');
+      if (!pass) return;
+      try {
+        const res = await fetch(API_URL + '/api/admin/retailers/' + id + '/approve', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ retailer_code: code.trim(), password: pass.trim() })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert(data.error || 'Approve करताना एरर आला.');
+        } else {
+          loadRetailers();
+        }
+      } catch (err) {
+        alert('सर्व्हर एरर: ' + err.message);
+      }
     }
 
     async function loadProducts() {
       const tbody = document.getElementById('productsTableBody');
       try {
-        const res = await fetch(API_URL + '/api/products?distributor_id=' + currentDistributor.id);
+        const res = await fetch(API_URL + '/api/products?distributor_id=' + currentDist.id);
         const data = await res.json();
-        if (!data.success || data.products.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7">अजून एकही प्रॉडक्ट जोडलेले नाही.</td></tr>';
+        const list = data.products || [];
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6">सध्या एकही प्रॉडक्ट नाही.</td></tr>';
           return;
         }
-        tbody.innerHTML = data.products.map(function (p) {
-          return '<tr>' +
-            '<td>' + p.name + '</td>' +
-            '<td>' + (p.company || '-') + '</td>' +
-            '<td>' + (p.packing || '-') + '</td>' +
-            '<td>₹' + (p.mrp || 0) + '</td>' +
-            '<td>₹' + (p.ptr || 0) + '</td>' +
-            '<td>' + (p.scheme || '-') + '</td>' +
-            '<td>' + (p.stock_status || 'IN_STOCK') + '</td>' +
-          '</tr>';
+        tbody.innerHTML = list.map(function (p) {
+          return '<tr><td><b>' + p.name + '</b></td><td>' + (p.company || '-') + '</td><td>' + (p.packing || '-') + '</td><td>₹' + (p.mrp || 0) + '</td><td>₹' + (p.ptr || 0) + '</td><td>' + (p.scheme || '-') + '</td></tr>';
         }).join('');
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="7">प्रॉडक्ट्स लोड करताना एरर आला.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6">प्रॉडक्ट्स लोड करताना एरर आला.</td></tr>';
       }
     }
 
     async function addProduct() {
+      clearMsg('prodMsg');
       const payload = {
+        distributor_id: currentDist.id,
         name: document.getElementById('prodName').value.trim(),
         company: document.getElementById('prodCompany').value.trim(),
         packing: document.getElementById('prodPacking').value.trim(),
-        mrp: document.getElementById('prodMrp').value,
-        ptr: document.getElementById('prodPtr').value,
-        scheme: document.getElementById('prodScheme').value.trim(),
-        distributor_id: currentDistributor.id
+        mrp: Number(document.getElementById('prodMrp').value) || 0,
+        ptr: Number(document.getElementById('prodPtr').value) || 0,
+        scheme: document.getElementById('prodScheme').value.trim()
       };
       if (!payload.name) {
-        alert('कृपया औषधाचे नाव टाका.');
+        showMsg('prodMsg', 'कृपया औषधाचे नाव टाका.', true);
         return;
       }
-      const res = await fetch(API_URL + '/api/admin/products', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (data.success) {
-        ['prodName', 'prodCompany', 'prodPacking', 'prodMrp', 'prodPtr', 'prodScheme'].forEach(function (id) {
-          document.getElementById(id).value = '';
+      try {
+        const res = await fetch(API_URL + '/api/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-        loadProducts();
-      } else {
-        alert(data.error || 'प्रॉडक्ट सेव्ह करताना एरर आला.');
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMsg('prodMsg', data.error || 'प्रॉडक्ट सेव्ह करताना एरर आला.', true);
+        } else {
+          showMsg('prodMsg', 'प्रॉडक्ट यशस्वीरित्या सेव्ह झाले!', false);
+          ['prodName', 'prodCompany', 'prodPacking', 'prodMrp', 'prodPtr', 'prodScheme'].forEach(function (i) { document.getElementById(i).value = ''; });
+          loadProducts();
+        }
+      } catch (err) {
+        showMsg('prodMsg', 'सर्व्हर एरर: ' + err.message, true);
       }
     }
 
-    // Event Listeners
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('tabLogin').addEventListener('click', function () { switchAuthTab('login'); });
       document.getElementById('tabRegister').addEventListener('click', function () { switchAuthTab('register'); });
       document.getElementById('loginBtn').addEventListener('click', handleLogin);
-      document.getElementById('registerForm').addEventListener('submit', handleRegister);
+      document.getElementById('regBtn').addEventListener('click', handleRegister);
       document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('refreshOrdersBtn').addEventListener('click', loadOrders);
+      document.getElementById('refreshRetailersBtn').addEventListener('click', loadRetailers);
       document.getElementById('addProdBtn').addEventListener('click', addProduct);
       document.getElementById('copyLinkBtn').addEventListener('click', function () {
-        const link = document.getElementById('retailerPortalLink').textContent;
-        navigator.clipboard.writeText(link).then(function () { alert('रिटेलर लिंक कॉपी झाली!'); });
+        navigator.clipboard.writeText(document.getElementById('retailerLinkText').textContent);
+        this.textContent = 'कॉपी झाले!';
+        setTimeout(() => { this.textContent = 'कॉपी करा'; }, 1500);
       });
 
-      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      document.querySelectorAll('.nav-tab').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const targetId = this.getAttribute('data-tab');
-          ['ordersTab', 'retailersTab', 'productsTab'].forEach(function (id) {
-            document.getElementById(id).style.display = id === targetId ? 'block' : 'none';
-          });
-          document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.nav-tab').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.style.display = 'none'; });
           this.classList.add('active');
+          document.getElementById(this.getAttribute('data-tab')).style.display = 'block';
         });
       });
 
-      const saved = localStorage.getItem('pharma_distributor');
+      const saved = localStorage.getItem('pharma_admin');
       if (saved) {
         try {
-          currentDistributor = JSON.parse(saved);
-          if (currentDistributor && currentDistributor.id) {
-            openDashboard();
-          }
+          currentDist = JSON.parse(saved);
+          if (currentDist && currentDist.id) openDashboard();
         } catch (e) {
-          localStorage.removeItem('pharma_distributor');
+          localStorage.removeItem('pharma_admin');
         }
       }
     });
