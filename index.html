@@ -22,11 +22,15 @@
     .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
     .form-group input:focus { outline: none; border-color: #0f766e; }
 
-    .btn { background: #0f766e; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn { background: #0f766e; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn:hover { background: #115e59; }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-danger { background: #dc2626; }
     .btn-danger:hover { background: #b91c1c; }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-wa:hover { background: #1ebe57; }
+    .btn-upi { background: #5f259f; color: #fff; }
+    .btn-upi:hover { background: #4c1d80; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
 
     .msg-box { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; }
@@ -39,11 +43,11 @@
     .topbar h1 { font-size: 20px; }
     .topbar .meta { font-size: 12px; opacity: 0.9; margin-top: 2px; }
 
-    .container { max-width: 1150px; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+    .container { max-width: 1180px; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 370px; gap: 20px; }
     @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
 
     .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    .card h3 { color: #0f766e; margin-bottom: 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .card h3 { color: #0f766e; margin-bottom: 14px; font-size: 18px; }
 
     .search-box { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
     .table-wrap { overflow-x: auto; }
@@ -56,8 +60,16 @@
     .cart-item .price { color: #64748b; font-size: 12px; }
     .qty-ctrl { display: flex; align-items: center; gap: 6px; }
     .qty-ctrl button { width: 26px; height: 26px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: #0f766e; margin: 16px 0; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: #0f766e; margin: 14px 0; }
     .dist-badge { background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; margin-bottom: 14px; }
+
+    /* Payment Options */
+    .pay-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .pay-opt { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: #334155; }
+    .pay-opt input { accent-color: #0f766e; width: 16px; height: 16px; }
+    .upi-box { background: #f8fafc; border: 1px dashed #0f766e; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 14px; }
+    .upi-box img { margin: 8px auto; display: block; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; background: #fff; }
+    .upi-box .upi-id { font-size: 12px; color: #475569; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -76,7 +88,7 @@
 
       <div id="authMsg" class="msg-box"></div>
 
-      <!-- Login Box (using div to prevent page reload) -->
+      <!-- Login Box -->
       <div id="loginForm">
         <div class="form-group">
           <label for="loginCode">रिटेलर कोड किंवा मोबाईल नंबर</label>
@@ -151,7 +163,7 @@
         </div>
       </div>
 
-      <!-- Cart -->
+      <!-- Cart & Payment -->
       <div class="card" style="height:fit-content;">
         <h3>🛒 तुमची ऑर्डर कार्ट</h3>
         <div id="cartItems">
@@ -161,8 +173,37 @@
           <span>एकूण रक्कम:</span>
           <span id="cartTotal">₹0.00</span>
         </div>
+
+        <div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:8px;">पेमेंट पद्धत निवडा:</div>
+        <div class="pay-options">
+          <label class="pay-opt">
+            <input type="radio" name="payMethod" value="UPI" checked />
+            <span>⚡ Pay Now via UPI (QR / GPay / PhonePe)</span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="payMethod" value="COD" />
+            <span>🚚 Pay on Delivery (माल मिळाल्यावर)</span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="payMethod" value="CREDIT" />
+            <span>📒 Credit / उधारी (नियमित स्टोअर्ससाठी)</span>
+          </label>
+        </div>
+
+        <!-- Zero-Commission Dynamic UPI QR Box -->
+        <div id="upiSection" class="upi-box" style="display:none;">
+          <div style="font-size:13px;font-weight:700;color:#0f766e;">स्कॅन करून पेमेंट करा (0% Commission)</div>
+          <img id="upiQrImg" src="" alt="UPI QR" width="160" height="160" />
+          <div class="upi-id">UPI ID: <b id="upiIdText">9876543210@upi</b></div>
+          <a id="upiDeepLink" href="#" class="btn btn-upi btn-sm" style="width:100%;margin-bottom:10px;">GPay / PhonePe / Paytm ने भरा</a>
+          <input type="text" id="paymentRef" placeholder="12 अंकी UTR / Ref नंबर (ऐच्छिक)" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;" />
+        </div>
+
         <button type="button" id="placeOrderBtn" class="btn" style="width:100%;">ऑर्डर प्लेस करा</button>
         <div id="orderMsg" class="msg-box" style="margin-top:12px;"></div>
+        <div id="waActionBox" style="margin-top:10px;display:none;">
+          <a id="waOrderBtn" href="#" target="_blank" class="btn btn-wa" style="width:100%;">📲 WhatsApp वर ऑर्डर पाठवा</a>
+        </div>
       </div>
     </div>
   </div>
@@ -171,6 +212,9 @@
     const API_URL = 'https://pharma-api-lilac.vercel.app';
     const urlParams = new URLSearchParams(window.location.search);
     const distributorCode = (urlParams.get('d') || 'DIST01').toUpperCase();
+
+    const DEFAULT_DIST_MOBILE = '919876543210';
+    const DEFAULT_UPI_ID = '9876543210@upi';
 
     let currentRetailer = null;
     let allProducts = [];
@@ -188,6 +232,32 @@
       box.className = 'msg-box';
     }
 
+    function getSelectedPayMethod() {
+      const r = document.querySelector('input[name="payMethod"]:checked');
+      return r ? r.value : 'UPI';
+    }
+
+    function getCartTotal() {
+      return cart.reduce(function (sum, c) { return sum + c.ptr * c.qty; }, 0);
+    }
+
+    function updateUpiBox() {
+      const method = getSelectedPayMethod();
+      const total = getCartTotal();
+      const box = document.getElementById('upiSection');
+      if (method === 'UPI' && total > 0) {
+        const upiId = (currentRetailer && currentRetailer.distributor_upi) ? currentRetailer.distributor_upi : DEFAULT_UPI_ID;
+        const distName = (currentRetailer && currentRetailer.distributor_name) ? currentRetailer.distributor_name : 'Tirupati Pharma Distributors';
+        const upiLink = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(distName) + '&am=' + total.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Order-' + (currentRetailer ? currentRetailer.store_name : 'Medical'));
+        document.getElementById('upiIdText').textContent = upiId;
+        document.getElementById('upiDeepLink').href = upiLink;
+        document.getElementById('upiQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(upiLink);
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
     function switchAuthTab(tab) {
       clearMsg('authMsg');
       const isLogin = tab === 'login';
@@ -201,38 +271,29 @@
       clearMsg('authMsg');
       const login_id = document.getElementById('loginCode').value.trim();
       const password = document.getElementById('loginPass').value.trim();
-
       if (!login_id || !password) {
         showMsg('authMsg', 'कृपया रिटेलर कोड/मोबाईल आणि पासवर्ड टाका.', true);
         return;
       }
-
       const btn = document.getElementById('loginBtn');
       btn.disabled = true;
       btn.textContent = 'लॉगिन होत आहे...';
-
       try {
         const res = await fetch(API_URL + '/api/retailers/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            retailer_code: login_id,
-            login_id: login_id,
-            password: password,
-            distributor_code: distributorCode
-          })
+          body: JSON.stringify({ retailer_code: login_id, login_id: login_id, password: password, distributor_code: distributorCode })
         });
         const data = await res.json();
-
         if (!res.ok || !data.success) {
-          showMsg('authMsg', data.error || 'लॉगिन अयशस्वी झाले! कोड किंवा पासवर्ड तपासा.', true);
+          showMsg('authMsg', data.error || 'लॉगिन अयशस्वी झाले!', true);
         } else {
           currentRetailer = data.retailer;
           localStorage.setItem('pharma_retailer', JSON.stringify(currentRetailer));
           openDashboard();
         }
       } catch (err) {
-        showMsg('authMsg', 'सर्व्हरशी संपर्क होऊ शकला नाही: ' + err.message, true);
+        showMsg('authMsg', 'सर्व्हर एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'लॉगिन करा';
@@ -249,16 +310,13 @@
         drug_license_no: document.getElementById('regDl').value.trim(),
         distributor_code: distributorCode
       };
-
       if (!payload.store_name || !payload.mobile) {
         showMsg('authMsg', 'कृपया मेडिकल स्टोअरचे नाव आणि मोबाईल नंबर टाका.', true);
         return;
       }
-
       const btn = document.getElementById('regBtn');
       btn.disabled = true;
       btn.textContent = 'पाठवत आहे...';
-
       try {
         const res = await fetch(API_URL + '/api/retailers/register', {
           method: 'POST',
@@ -266,17 +324,14 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-
         if (!res.ok || !data.success) {
           showMsg('authMsg', data.error || 'नोंदणी अयशस्वी!', true);
         } else {
-          showMsg('authMsg', 'नोंदणी यशस्वी! डिस्ट्रिब्युटरकडून Approve झाल्यावर तुम्हाला लॉगिन कोड व पासवर्ड मिळेल.', false);
-          ['regStore', 'regOwner', 'regMobile', 'regAddress', 'regDl'].forEach(function (id) {
-            document.getElementById(id).value = '';
-          });
+          showMsg('authMsg', 'नोंदणी यशस्वी! डिस्ट्रिब्युटरकडून Approve झाल्यावर लॉगिन कोड व पासवर्ड मिळेल.', false);
+          ['regStore', 'regOwner', 'regMobile', 'regAddress', 'regDl'].forEach(function (id) { document.getElementById(id).value = ''; });
         }
       } catch (err) {
-        showMsg('authMsg', 'सर्व्हरशी संपर्क होऊ शकला नाही: ' + err.message, true);
+        showMsg('authMsg', 'सर्व्हर एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'नोंदणी पाठवा';
@@ -290,6 +345,7 @@
       document.getElementById('storeMeta').textContent =
         'Code: ' + (currentRetailer.retailer_code || '-') + ' | Mobile: ' + (currentRetailer.mobile || '-');
       loadProducts();
+      updateUpiBox();
     }
 
     function logout() {
@@ -327,21 +383,10 @@
         return;
       }
       tbody.innerHTML = list.map(function (p) {
-        return '<tr>' +
-          '<td>' + p.name + '</td>' +
-          '<td>' + (p.company || '-') + '</td>' +
-          '<td>' + (p.packing || '-') + '</td>' +
-          '<td>₹' + (p.mrp || 0) + '</td>' +
-          '<td>₹' + (p.ptr || 0) + '</td>' +
-          '<td>' + (p.scheme || '-') + '</td>' +
-          '<td><button type="button" class="btn btn-sm add-cart-btn" data-id="' + p.id + '">+ जोडा</button></td>' +
-        '</tr>';
+        return '<tr><td><b>' + p.name + '</b></td><td>' + (p.company || '-') + '</td><td>' + (p.packing || '-') + '</td><td>₹' + (p.mrp || 0) + '</td><td>₹' + (p.ptr || 0) + '</td><td>' + (p.scheme || '-') + '</td><td><button type="button" class="btn btn-sm add-cart-btn" data-id="' + p.id + '">+ जोडा</button></td></tr>';
       }).join('');
-
       document.querySelectorAll('.add-cart-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          addToCart(this.getAttribute('data-id'));
-        });
+        btn.addEventListener('click', function () { addToCart(this.getAttribute('data-id')); });
       });
     }
 
@@ -349,11 +394,8 @@
       const prod = allProducts.find(function (p) { return String(p.id) === String(productId); });
       if (!prod) return;
       const existing = cart.find(function (c) { return String(c.id) === String(productId); });
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: prod.id, name: prod.name, ptr: Number(prod.ptr) || 0, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, ptr: Number(prod.ptr) || 0, qty: 1 });
       renderCart();
     }
 
@@ -361,9 +403,7 @@
       const idx = cart.findIndex(function (c) { return String(c.id) === String(productId); });
       if (idx === -1) return;
       cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       renderCart();
     }
 
@@ -372,54 +412,48 @@
       if (cart.length === 0) {
         container.innerHTML = '<p style="color:#64748b; font-size:13px;">कार्ट रिकामी आहे. यादीतून औषधे जोडा.</p>';
         document.getElementById('cartTotal').textContent = '₹0.00';
+        updateUpiBox();
         return;
       }
       let total = 0;
       container.innerHTML = cart.map(function (c) {
         const lineTotal = c.ptr * c.qty;
         total += lineTotal;
-        return '<div class="cart-item">' +
-          '<div>' +
-            '<div class="name">' + c.name + '</div>' +
-            '<div class="price">₹' + c.ptr + ' x ' + c.qty + ' = ₹' + lineTotal.toFixed(2) + '</div>' +
-          '</div>' +
-          '<div class="qty-ctrl">' +
-            '<button type="button" class="qty-dec" data-id="' + c.id + '">-</button>' +
-            '<span>' + c.qty + '</span>' +
-            '<button type="button" class="qty-inc" data-id="' + c.id + '">+</button>' +
-          '</div>' +
-        '</div>';
+        return '<div class="cart-item"><div><div class="name">' + c.name + '</div><div class="price">₹' + c.ptr + ' x ' + c.qty + ' = ₹' + lineTotal.toFixed(2) + '</div></div><div class="qty-ctrl"><button type="button" class="qty-dec" data-id="' + c.id + '">-</button><span>' + c.qty + '</span><button type="button" class="qty-inc" data-id="' + c.id + '">+</button></div></div>';
       }).join('');
       document.getElementById('cartTotal').textContent = '₹' + total.toFixed(2);
-
-      document.querySelectorAll('.qty-dec').forEach(function (b) {
-        b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), -1); });
-      });
-      document.querySelectorAll('.qty-inc').forEach(function (b) {
-        b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), 1); });
-      });
+      document.querySelectorAll('.qty-dec').forEach(function (b) { b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), -1); }); });
+      document.querySelectorAll('.qty-inc').forEach(function (b) { b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), 1); }); });
+      updateUpiBox();
     }
 
     async function placeOrder() {
       clearMsg('orderMsg');
+      document.getElementById('waActionBox').style.display = 'none';
       if (cart.length === 0) {
         showMsg('orderMsg', 'कृपया आधी कार्टमध्ये किमान एक औषध जोडा.', true);
         return;
       }
-      const total = cart.reduce(function (sum, c) { return sum + c.ptr * c.qty; }, 0);
+      const total = getCartTotal();
+      const payMethod = getSelectedPayMethod();
+      const payRef = document.getElementById('paymentRef').value.trim();
+      const itemsCopy = cart.slice();
+
       const payload = {
         distributor_id: currentRetailer.distributor_id,
         retailer_id: currentRetailer.id,
         store_name: currentRetailer.store_name,
         mobile: currentRetailer.mobile,
         total_amount: total,
-        items: cart
+        payment_method: payMethod,
+        payment_status: 'UNPAID',
+        payment_ref: payRef || null,
+        items: itemsCopy
       };
 
       const btn = document.getElementById('placeOrderBtn');
       btn.disabled = true;
       btn.textContent = 'ऑर्डर पाठवत आहे...';
-
       try {
         const res = await fetch(API_URL + '/api/orders', {
           method: 'POST',
@@ -430,12 +464,34 @@
         if (!res.ok || !data.success) {
           showMsg('orderMsg', data.error || 'ऑर्डर पाठवताना एरर आला.', true);
         } else {
-          showMsg('orderMsg', 'ऑर्डर यशस्वीरित्या प्लेस झाली!', false);
+          showMsg('orderMsg', 'ऑर्डर यशस्वीरित्या प्लेस झाली! खालील बटणाने WhatsApp वर माहिती पाठवा.', false);
+          const distMob = (currentRetailer.distributor_mobile || DEFAULT_DIST_MOBILE).replace(/\D/g, '');
+          const waPhone = distMob.length === 10 ? ('91' + distMob) : distMob;
+          const itemsText = itemsCopy.map(function (i) { return '• ' + i.name + ' x' + i.qty + ' (₹' + (i.ptr * i.qty).toFixed(2) + ')'; }).join('
+');
+          const msg = '*नवीन ऑर्डर - ' + currentRetailer.store_name + '*
+' +
+            'मोबाईल: ' + (currentRetailer.mobile || '-') + '
+' +
+            '------------------------
+' +
+            itemsText + '
+' +
+            '------------------------
+' +
+            '*एकूण रक्कम: ₹' + total.toFixed(2) + '*
+' +
+            'पेमेंट पद्धत: ' + payMethod + (payRef ? ('
+UTR/Ref: ' + payRef) : '');
+          document.getElementById('waOrderBtn').href = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg);
+          document.getElementById('waActionBox').style.display = 'block';
+
           cart = [];
+          document.getElementById('paymentRef').value = '';
           renderCart();
         }
       } catch (err) {
-        showMsg('orderMsg', 'सर्व्हरशी संपर्क होऊ शकला नाही: ' + err.message, true);
+        showMsg('orderMsg', 'सर्व्हर एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'ऑर्डर प्लेस करा';
@@ -450,21 +506,17 @@
       document.getElementById('regBtn').addEventListener('click', handleRegister);
       document.getElementById('logoutBtn').addEventListener('click', logout);
       document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+      document.querySelectorAll('input[name="payMethod"]').forEach(function (r) { r.addEventListener('change', updateUpiBox); });
       document.getElementById('searchInput').addEventListener('input', function () {
         const q = this.value.trim().toLowerCase();
-        const filtered = allProducts.filter(function (p) {
-          return (p.name || '').toLowerCase().includes(q) || (p.company || '').toLowerCase().includes(q);
-        });
-        renderProducts(filtered);
+        renderProducts(allProducts.filter(function (p) { return (p.name || '').toLowerCase().includes(q) || (p.company || '').toLowerCase().includes(q); }));
       });
 
       const saved = localStorage.getItem('pharma_retailer');
       if (saved) {
         try {
           currentRetailer = JSON.parse(saved);
-          if (currentRetailer && currentRetailer.id) {
-            openDashboard();
-          }
+          if (currentRetailer && currentRetailer.id) openDashboard();
         } catch (e) {
           localStorage.removeItem('pharma_retailer');
         }
