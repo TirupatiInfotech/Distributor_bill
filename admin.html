@@ -3,288 +3,482 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tirupati Pharma - अ‍ॅडमिन पॅनेल</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Distributor Admin Panel - B2B Pharma</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; }
+    
+    /* Auth Screen */
+    .auth-container {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    }
+    .auth-card {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 28px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .auth-tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px; }
+    .auth-tab {
+      flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: 600; color: #64748b;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+    }
+    .auth-tab.active { color: #0f766e; border-bottom-color: #0f766e; }
+    
+    /* Dashboard Header */
+    header {
+      background: #0f766e; color: white; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; }
+    .brand p { margin: 3px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .badge-code { background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+    .btn-logout { background: #ef4444; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    
+    /* Container & Tabs */
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+    .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .nav-btn {
+      background: white; border: 1px solid #cbd5e1; padding: 10px 18px; border-radius: 8px;
+      cursor: pointer; font-weight: 600; color: #334155;
+    }
+    .nav-btn.active { background: #0f766e; color: white; border-color: #0f766e; }
+    
+    /* Cards & Tables */
+    .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+    .card-header h2 { margin: 0; font-size: 1.15rem; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .btn {
+      background: #0f766e; color: white; border: none; padding: 10px 16px; border-radius: 6px;
+      cursor: pointer; font-weight: 600; font-size: 0.95rem;
+    }
+    .btn:hover { background: #115e59; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-outline { background: #fff; color: #0f766e; border: 1px solid #0f766e; }
+    
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #475569; font-weight: 600; }
+    .status-badge { padding: 3px 8px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; }
+    .status-PENDING { background: #fef3c7; color: #92400e; }
+    .status-APPROVED, .status-COMPLETED, .status-IN_STOCK { background: #dcfce7; color: #166534; }
+    .hidden { display: none !important; }
+    .msg { padding: 10px; border-radius: 6px; margin-bottom: 12px; font-size: 0.9rem; }
+    .msg-err { background: #fee2e2; color: #991b1b; }
+    .msg-ok { background: #dcfce7; color: #166534; }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+<body>
 
-  <header class="bg-slate-900 text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-      <div>
-        <h1 class="text-xl font-bold">🏢 B2B Pharma Admin Panel</h1>
-        <p class="text-xs text-slate-300">डिस्ट्रिब्युटर मॅनेजमेंट डॅशबोर्ड</p>
+  <!-- AUTH SCREEN (Login / Register Distributor) -->
+  <div id="authScreen" class="auth-container">
+    <div class="auth-card">
+      <div style="text-align:center; margin-bottom:18px;">
+        <h2 style="margin:0; color:#0f766e;">💊 B2B Pharma SaaS</h2>
+        <p style="margin:4px 0 0; font-size:0.85rem; color:#64748b;">डिस्ट्रिब्युटर ॲडमिन लॉगिन / नोंदणी</p>
       </div>
-      <div class="text-xs bg-emerald-700 px-3 py-1 rounded-full">● Live API Connected</div>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('login')">लॉगिन</div>
+        <div class="auth-tab" onclick="switchAuthTab('register')">नवीन डिस्ट्रिब्युटर नोंदणी</div>
+      </div>
+
+      <div id="authMsg"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>डिस्ट्रिब्युटर कोड किंवा मोबाईल नंबर</label>
+          <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" required />
+        </div>
+        <div class="form-group">
+          <label>पासवर्ड</label>
+          <input type="password" id="loginPass" placeholder="पासवर्ड टाका" required />
+        </div>
+        <button type="submit" class="btn" style="width:100%;">लॉगिन करा</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>डिस्ट्रिब्युटर / बिझनेसचे नाव *</label>
+          <input type="text" id="regBizName" placeholder="उदा. माऊली फार्मा डिस्ट्रिब्युटर्स" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>मालकाचे नाव *</label>
+            <input type="text" id="regOwner" required />
+          </div>
+          <div class="form-group">
+            <label>मोबाईल नंबर *</label>
+            <input type="text" id="regMobile" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>पत्ता</label>
+          <input type="text" id="regAddress" placeholder="शहर, जिल्हा" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Drug License No.</label>
+            <input type="text" id="regDL" placeholder="MH-..." />
+          </div>
+          <div class="form-group">
+            <label>तुमचा युनिक कोड *</label>
+            <input type="text" id="regCode" placeholder="उदा. MAULI01" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>पासवर्ड सेट करा *</label>
+          <input type="password" id="regPass" required />
+        </div>
+        <button type="submit" class="btn" style="width:100%;">अकाउंट तयार करा</button>
+      </form>
     </div>
-  </header>
+  </div>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-
-    <!-- Tabs -->
-    <div class="flex flex-wrap gap-2 border-b border-slate-300 pb-2">
-      <button onclick="showTab('orders')" id="btn-orders" class="px-4 py-2 rounded-lg font-semibold bg-slate-900 text-white text-sm">📦 ऑर्डर्स (Orders)</button>
-      <button onclick="showTab('retailers')" id="btn-retailers" class="px-4 py-2 rounded-lg font-semibold bg-white border text-slate-700 text-sm">🏪 रिटेलर्स (Retailers)</button>
-      <button onclick="showTab('products')" id="btn-products" class="px-4 py-2 rounded-lg font-semibold bg-white border text-slate-700 text-sm">💊 औषधे (Products)</button>
-    </div>
-
-    <!-- ORDERS TAB -->
-    <section id="tab-orders" class="space-y-4">
-      <div class="flex justify-between items-center">
-        <h2 class="text-lg font-bold">सर्व आलेल्या ऑर्डर्स</h2>
-        <button onclick="loadOrders()" class="bg-white border px-3 py-1.5 rounded-lg text-sm hover:bg-slate-50">🔄 रिफ्रेश</button>
+  <!-- MAIN DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <header>
+      <div class="brand">
+        <h1 id="distName">डिस्ट्रिब्युटरचे नाव</h1>
+        <p id="distInfo">पत्ता | मोबाईल</p>
       </div>
-      <div class="bg-white rounded-xl shadow overflow-x-auto border">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 border-b text-slate-600">
-            <tr>
-              <th class="p-3">ऑर्डर नं</th>
-              <th class="p-3">मेडिकल स्टोअर</th>
-              <th class="p-3">मोबाईल</th>
-              <th class="p-3">रक्कम</th>
-              <th class="p-3">तारीख</th>
-              <th class="p-3">स्टेटस</th>
-            </tr>
-          </thead>
-          <tbody id="ordersTable"></tbody>
-        </table>
+      <div class="header-actions">
+        <span class="badge-code" id="distCodeBadge">Code: -</span>
+        <button class="btn-logout" onclick="logout()">बाहेर पडा</button>
       </div>
-    </section>
+    </header>
 
-    <!-- RETAILERS TAB -->
-    <section id="tab-retailers" class="hidden space-y-4">
-      <div class="flex justify-between items-center">
-        <h2 class="text-lg font-bold">रिटेलर यादी व अप्रूव्हल</h2>
-        <button onclick="loadRetailers()" class="bg-white border px-3 py-1.5 rounded-lg text-sm hover:bg-slate-50">🔄 रिफ्रेश</button>
+    <div class="container">
+      <div class="card" style="background:#f0fdfa; border:1px solid #99f6e4; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:0.88rem; color:#115e59;"><strong>रिटेलर्ससाठी तुमची खास लिंक:</strong> <span id="retailerLinkText">-</span></span>
+        <button class="btn btn-sm" onclick="copyRetailerLink()">लिंक कॉपी करा</button>
       </div>
-      <div class="bg-white rounded-xl shadow overflow-x-auto border">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 border-b text-slate-600">
-            <tr>
-              <th class="p-3">स्टोअरचे नाव</th>
-              <th class="p-3">मालक</th>
-              <th class="p-3">मोबाईल</th>
-              <th class="p-3">DL नंबर</th>
-              <th class="p-3">कोड</th>
-              <th class="p-3">स्टेटस</th>
-              <th class="p-3">कृती (Action)</th>
-            </tr>
-          </thead>
-          <tbody id="retailersTable"></tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- PRODUCTS TAB -->
-    <section id="tab-products" class="hidden space-y-6">
-      <div class="bg-white p-5 rounded-xl shadow border">
-        <h2 class="text-lg font-bold mb-4">➕ नवीन प्रॉडक्ट (औषध) जोडा</h2>
-        <form id="addProductForm" onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <input type="text" id="pName" required placeholder="औषधाचे नाव" class="border rounded-lg px-3 py-2 text-sm" />
-          <input type="text" id="pCompany" required placeholder="कंपनीचे नाव" class="border rounded-lg px-3 py-2 text-sm" />
-          <input type="text" id="pPacking" required placeholder="पॅकिंग (उदा. 10x10)" class="border rounded-lg px-3 py-2 text-sm" />
-          <input type="number" step="0.01" id="pMrp" required placeholder="MRP (₹)" class="border rounded-lg px-3 py-2 text-sm" />
-          <input type="number" step="0.01" id="pPtr" required placeholder="PTR (₹)" class="border rounded-lg px-3 py-2 text-sm" />
-          <input type="text" id="pScheme" placeholder="स्कीम (उदा. 10+1 Free)" class="border rounded-lg px-3 py-2 text-sm" />
-          <select id="pStock" class="border rounded-lg px-3 py-2 text-sm">
-            <option value="IN_STOCK">IN_STOCK (उपलब्ध)</option>
-            <option value="OUT_OF_STOCK">OUT_OF_STOCK</option>
-          </select>
-          <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg py-2 text-sm">प्रॉडक्ट सेव्ह करा</button>
+      <div class="nav-tabs">
+        <button class="nav-btn active" onclick="showTab('orders', this)">📦 ऑर्डर्स (Orders)</button>
+        <button class="nav-btn" onclick="showTab('retailers', this)">🏪 रिटेलर्स (Retailers)</button>
+        <button class="nav-btn" onclick="showTab('products', this)">💊 औषधे (Products)</button>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div id="tab-orders" class="card">
+        <div class="card-header">
+          <h2>सर्व आलेल्या ऑर्डर्स</h2>
+          <button class="btn btn-sm btn-outline" onclick="loadOrders()">🔄 रिफ्रेश</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ऑर्डर नं.</th>
+                <th>मेडिकल स्टोअर</th>
+                <th>मोबाईल</th>
+                <th>रक्कम</th>
+                <th>तारीख</th>
+                <th>स्टेटस</th>
+                <th>ॲक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="7" style="text-align:center;">लोड होत आहे...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RETAILERS TAB -->
+      <div id="tab-retailers" class="card hidden">
+        <div class="card-header">
+          <h2>रिटेलर्स यादी</h2>
+          <button class="btn btn-sm btn-outline" onclick="loadRetailers()">🔄 रिफ्रेश</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>स्टोअरचे नाव</th>
+                <th>मालक</th>
+                <th>मोबाईल</th>
+                <th>DL No.</th>
+                <th>कोड</th>
+                <th>स्टेटस</th>
+                <th>ॲक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="retailersBody">
+              <tr><td colspan="7" style="text-align:center;">लोड होत आहे...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="tab-products" class="card hidden">
+        <h2 style="margin-top:0;">नवीन औषध जोडा</h2>
+        <form id="productForm" onsubmit="addProduct(event)" style="margin-bottom:24px;">
+          <div class="grid-2">
+            <div class="form-group"><label>औषधाचे नाव *</label><input type="text" id="pName" required /></div>
+            <div class="form-group"><label>कंपनी *</label><input type="text" id="pCompany" required /></div>
+            <div class="form-group"><label>पॅकिंग (उदा. 10x10)</label><input type="text" id="pPacking" /></div>
+            <div class="form-group"><label>MRP *</label><input type="number" step="0.01" id="pMrp" required /></div>
+            <div class="form-group"><label>PTR *</label><input type="number" step="0.01" id="pPtr" required /></div>
+            <div class="form-group"><label>स्कीम (उदा. 10+1)</label><input type="text" id="pScheme" /></div>
+          </div>
+          <button type="submit" class="btn">प्रॉडक्ट सेव्ह करा</button>
         </form>
+
+        <div class="card-header">
+          <h2>तुमची औषधे</h2>
+          <button class="btn btn-sm btn-outline" onclick="loadProducts()">🔄 रिफ्रेश</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>नाव</th>
+                <th>कंपनी</th>
+                <th>पॅकिंग</th>
+                <th>MRP</th>
+                <th>PTR</th>
+                <th>स्कीम</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr><td colspan="6" style="text-align:center;">लोड होत आहे...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+    </div>
+  </div>
 
-      <div class="bg-white rounded-xl shadow overflow-x-auto border">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 border-b text-slate-600">
-            <tr>
-              <th class="p-3">औषध</th>
-              <th class="p-3">कंपनी</th>
-              <th class="p-3">पॅकिंग</th>
-              <th class="p-3">MRP</th>
-              <th class="p-3">PTR</th>
-              <th class="p-3">स्कीम</th>
-              <th class="p-3">स्टॉक</th>
-            </tr>
-          </thead>
-          <tbody id="productsTable"></tbody>
-        </table>
-      </div>
-    </section>
+<script>
+  const API_URL = 'https://pharma-api-lilac.vercel.app';
+  let currentDist = null;
 
-  </main>
+  // चेक करा आधीच लॉगिन आहे का
+  window.onload = () => {
+    const saved = localStorage.getItem('pharma_dist');
+    if (saved) {
+      currentDist = JSON.parse(saved);
+      openDashboard();
+    }
+  };
 
-  <script>
-    const API_URL = 'https://pharma-api-lilac.vercel.app';
+  function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('authMsg').innerHTML = '';
+    if (tab === 'login') {
+      document.querySelectorAll('.auth-tab')[0].classList.add('active');
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+    } else {
+      document.querySelectorAll('.auth-tab')[1].classList.add('active');
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.remove('hidden');
+    }
+  }
 
-    function showTab(tab) {
-      ['orders', 'retailers', 'products'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`btn-${t}`).className = t === tab
-          ? 'px-4 py-2 rounded-lg font-semibold bg-slate-900 text-white text-sm'
-          : 'px-4 py-2 rounded-lg font-semibold bg-white border text-slate-700 text-sm';
+  async function handleLogin(e) {
+    e.preventDefault();
+    const login_id = document.getElementById('loginId').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    try {
+      const res = await fetch(${API_URL}/api/distributors/login, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login_id, password })
       });
-      if (tab === 'orders') loadOrders();
-      if (tab === 'retailers') loadRetailers();
-      if (tab === 'products') loadProducts();
-    }
-
-    async function loadOrders() {
-      const tbody = document.getElementById('ordersTable');
-      tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-500">लोड होत आहे...</td></tr>';
-      try {
-        const res = await fetch(`${API_URL}/api/admin/orders`);
-        const data = await res.json();
-        const orders = data.orders || [];
-        if (orders.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-500">अजून कोणतीही ऑर्डर नाही.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = orders.map(o => `
-          <tr class="border-b hover:bg-slate-50">
-            <td class="p-3 font-semibold">${o.order_no}</td>
-            <td class="p-3">${o.store_name || '-'}</td>
-            <td class="p-3">${o.mobile || '-'}</td>
-            <td class="p-3 font-bold text-emerald-700">₹${Number(o.total_amount).toFixed(2)}</td>
-            <td class="p-3 text-xs text-slate-500">${new Date(o.created_at).toLocaleString('en-IN')}</td>
-            <td class="p-3">
-              <select onchange="updateOrderStatus(${o.id}, this.value)" class="border rounded px-2 py-1 text-xs">
-                ${['PENDING','PACKED','OUT_FOR_DELIVERY','DELIVERED'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-              </select>
-            </td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-600">त्रुटी: ${err.message}</td></tr>`;
+      const data = await res.json();
+      if (!data.success) {
+        document.getElementById('authMsg').innerHTML = <div class="msg msg-err">${data.error}</div>;
+        return;
       }
+      currentDist = data.distributor;
+      localStorage.setItem('pharma_dist', JSON.stringify(currentDist));
+      openDashboard();
+    } catch (err) {
+      document.getElementById('authMsg').innerHTML = <div class="msg msg-err">सर्व्हरशी संपर्क होऊ शकला नाही.</div>;
     }
+  }
 
-    async function updateOrderStatus(id, status) {
-      try {
-        await fetch(`${API_URL}/api/admin/orders/${id}/status`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status })
-        });
-        alert('ऑर्डर स्टेटस अपडेट झाले!');
-      } catch (err) {
-        alert('त्रुटी: ' + err.message);
+  async function handleRegister(e) {
+    e.preventDefault();
+    const payload = {
+      business_name: document.getElementById('regBizName').value.trim(),
+      owner_name: document.getElementById('regOwner').value.trim(),
+      mobile: document.getElementById('regMobile').value.trim(),
+      address: document.getElementById('regAddress').value.trim(),
+      drug_license_no: document.getElementById('regDL').value.trim(),
+      distributor_code: document.getElementById('regCode').value.trim().toUpperCase(),
+      password: document.getElementById('regPass').value.trim()
+    };
+    try {
+      const res = await fetch(${API_URL}/api/distributors/register, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.success) {
+        document.getElementById('authMsg').innerHTML = <div class="msg msg-err">${data.error}</div>;
+        return;
       }
+      currentDist = data.distributor;
+      localStorage.setItem('pharma_dist', JSON.stringify(currentDist));
+      openDashboard();
+    } catch (err) {
+      document.getElementById('authMsg').innerHTML = <div class="msg msg-err">नोंदणी करताना त्रुटी आली.</div>;
     }
+  }
 
-    async function loadRetailers() {
-      const tbody = document.getElementById('retailersTable');
-      tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-500">लोड होत आहे...</td></tr>';
-      try {
-        const res = await fetch(`${API_URL}/api/admin/retailers`);
-        const data = await res.json();
-        const retailers = data.retailers || [];
-        if (retailers.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-500">कोणताही रिटेलर नाही.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = retailers.map(r => `
-          <tr class="border-b hover:bg-slate-50">
-            <td class="p-3 font-semibold">${r.store_name}</td>
-            <td class="p-3">${r.owner_name}</td>
-            <td class="p-3">${r.mobile}</td>
-            <td class="p-3">${r.drug_license_no}</td>
-            <td class="p-3">${r.retailer_code || '-'}</td>
-            <td class="p-3">
-              <span class="px-2 py-0.5 rounded-full text-xs ${r.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${r.status}</span>
-            </td>
-            <td class="p-3">
-              <button onclick="approveRetailer(${r.id}, '${r.retailer_code || 'RET' + r.id}')" class="bg-emerald-700 text-white px-3 py-1 rounded text-xs hover:bg-emerald-800">
-                ${r.status === 'APPROVED' ? 'अपडेट करा' : 'Approve करा'}
-              </button>
-            </td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-red-600">त्रुटी: ${err.message}</td></tr>`;
-      }
-    }
-
-    async function approveRetailer(id, defaultCode) {
-      const retailer_code = prompt('रिटेलर कोड टाका:', defaultCode);
-      if (!retailer_code) return;
-      const password = prompt('रिटेलरसाठी पासवर्ड सेट करा:', '123456');
-      if (!password) return;
-      try {
-        const res = await fetch(`${API_URL}/api/admin/retailers/${id}/approve`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ retailer_code, password, status: 'APPROVED' })
-        });
-        const data = await res.json();
-        if (data.success) {
-          alert('रिटेलर अप्रूव्ह झाला! आता तो लॉगिन करू शकतो.');
-          loadRetailers();
-        } else {
-          alert('त्रुटी: ' + data.error);
-        }
-      } catch (err) {
-        alert('नेटवर्क त्रुटी: ' + err.message);
-      }
-    }
-
-    async function loadProducts() {
-      const tbody = document.getElementById('productsTable');
-      tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-500">लोड होत आहे...</td></tr>';
-      try {
-        const res = await fetch(`${API_URL}/api/products`);
-        const data = await res.json();
-        const products = data.products || [];
-        if (products.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-500">अजून कोणतेही प्रॉडक्ट नाही.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = products.map(p => `
-          <tr class="border-b hover:bg-slate-50">
-            <td class="p-3 font-semibold">${p.name}</td>
-            <td class="p-3">${p.company}</td>
-            <td class="p-3">${p.packing || '-'}</td>
-            <td class="p-3">₹${Number(p.mrp).toFixed(2)}</td>
-            <td class="p-3 font-bold text-emerald-700">₹${Number(p.ptr).toFixed(2)}</td>
-            <td class="p-3">${p.scheme || '-'}</td>
-            <td class="p-3 text-xs">${p.stock_status}</td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-red-600">त्रुटी: ${err.message}</td></tr>`;
-      }
-    }
-
-    async function addProduct(e) {
-      e.preventDefault();
-      try {
-        const res = await fetch(`${API_URL}/api/admin/products`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: document.getElementById('pName').value.trim(),
-            company: document.getElementById('pCompany').value.trim(),
-            category: 'BRANDED',
-            packing: document.getElementById('pPacking').value.trim(),
-            mrp: Number(document.getElementById('pMrp').value),
-            ptr: Number(document.getElementById('pPtr').value),
-            scheme: document.getElementById('pScheme').value.trim(),
-            stock_status: document.getElementById('pStock').value
-          })
-        });
-        const data = await res.json();
-        if (data.success) {
-          alert('नवीन औषध यशस्वीरित्या जोडले!');
-          document.getElementById('addProductForm').reset();
-          loadProducts();
-        } else {
-          alert('त्रुटी: ' + data.error);
-        }
-      } catch (err) {
-        alert('नेटवर्क त्रुटी: ' + err.message);
-      }
-    }
+  function openDashboard() {
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('distName').innerText = 🏢 ${currentDist.business_name};
+    document.getElementById('distInfo').innerText = ${currentDist.address || 'Maharashtra'} | 📞 ${currentDist.mobile} | DL: ${currentDist.drug_license_no || '-'};
+    document.getElementById('distCodeBadge').innerText = Code: ${currentDist.distributor_code};
+    
+    const baseUrl = window.location.href.replace('admin.html', '');
+    document.getElementById('retailerLinkText').innerText = ${baseUrl}?d=${currentDist.distributor_code};
 
     loadOrders();
-  </script>
-</body>
-</html>
+    loadRetailers();
+    loadProducts();
+  }
+
+  function copyRetailerLink() {
+    const link = document.getElementById('retailerLinkText').innerText;
+    navigator.clipboard.writeText(link);
+    alert('रिटेलर लिंक कॉपी झाली आहे: ' + link);
+  }
+
+  function logout() {
+    localStorage.removeItem('pharma_dist');
+    location.reload();
+  }
+
+  function showTab(tab, btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['orders', 'retailers', 'products'].forEach(t => {
+      document.getElementById('tab-' + t).classList.add('hidden');
+    });
+    document.getElementById('tab-' + tab).classList.remove('hidden');
+  }
+
+  async function loadOrders() {
+    const body = document.getElementById('ordersBody');
+    try {
+      const res = await fetch(${API_URL}/api/admin/orders?distributor_id=${currentDist.id});
+      const data = await res.json();
+      if (!data.orders || data.orders.length === 0) {
+        body.innerHTML = '<tr><td colspan="7" style="text-align:center;">अजून कोणतीही ऑर्डर नाही.</td></tr>';
+        return;
+      }
+      body.innerHTML = data.orders.map(o => `
+        <tr>
+          <td><strong>${o.order_no}</strong></td>
+          <td>${o.store_name || '-'}</td>
+          <td>${o.mobile || '-'}</td>
+          <td>₹${o.total_amount}</td>
+          <td>${new Date(o.created_at).toLocaleDateString('mr-IN')}</td>
+          <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+          <td>
+            ${o.status === 'PENDING' ? <button class="btn btn-sm" onclick="markOrderDone(${o.id})">पूर्ण करा</button> : '✔️'}
+          </td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      body.innerHTML = <tr><td colspan="7" style="color:red; text-align:center;">त्रुटी: ${err.message}</td></tr>;
+    }
+  }
+
+  async function markOrderDone(id) {
+    await fetch(${API_URL}/api/admin/orders/${id}/status, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'COMPLETED' })
+    });
+    loadOrders();
+  }
+
+  async function loadRetailers() {
+    const body = document.getElementById('retailersBody');
+    try {
+      const res = await fetch(${API_URL}/api/admin/retailers?distributor_id=${currentDist.id});
+      const data = await res.json();
+      if (!data.retailers || data.retailers.length === 0) {
+        body.innerHTML = '<tr><td colspan="7" style="text-align:center;">अजून कोणताही रिटेलर नाही.</td></tr>';
+        return;
+      }
+      body.innerHTML = data.retailers.map(r => `
+        <tr>
+          <td><strong>${r.store_name}</strong></td>
+          <td>${r.owner_name || '-'}</td>
+          <td>${r.mobile}</td>
+          <td>${r.drug_license_no || '-'}</td>
+          <td>${r.retailer_code || '-'}</td>
+          <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+          <td>
+            ${r.status === 'PENDING' ? <button class="btn btn-sm" onclick="approveRetailer(${r.id})">Approve करा</button> : '✔️'}
+          </td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      body.innerHTML = <tr><td colspan="7" style="color:red; text-align:center;">त्रुटी: ${err.message}</td></tr>;
+    }
+  }
+
+  async function approveRetailer(id) {
+    const code = prompt('रिटेलर कोड सेट करा (उदा. RET001):', 'RET00' + id);
+    if (!code) return;
+    const pass = prompt('पासवर्ड सेट करा:', '123456');
+    if (!pass) return;
+    await fetch(${API_URL}/api/admin/retailers/${id}/approve, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ retailer_code: code, password: pass, status: 'APPROVED' })
+    });
+    loadRetailers();
+  }
+
+  async function loadProducts() {
+    const body = document.getElementById('productsBody');
+    try {
+      const res = await fetch(${API_URL}/api/products?distributor_id=${currentDist.id});
+      const data = await res.json();
+      if (!data.products || data.products.length === 0) {
+        body.innerHTML = '<tr><td colspan="6" style="text-align:center;">अजून कोणतेही औषध जोडलेले नाही.</td></tr>';
+        return;
+      }
+      body.innerHTML = data.products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.company || '-'}</td>
+          <td>${p.packing || '-'}</td>
+          <td>₹${p.mrp}</td>
+          <td>₹${p.ptr}</td>
+          <td>${p.scheme || '-'}</td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      body.innerHTML = <tr><td colspan="6" style="color:red; text-align:center;">त्रुटी: ${err.message}</td></tr>;
+    }
+  }
+
+  async function addProduct(e) {
+    e.preventDefault();
+    const payload = {
+      name: document.getElementById('pName').value.trim(),
+      company: document.getElementById('pCompany').value.trim(),
+      packing: document.getElementById('pPacking')
