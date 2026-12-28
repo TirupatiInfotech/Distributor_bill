@@ -73,7 +73,7 @@
       <div id="authMsg" class="msg-box"></div>
 
       <!-- Login Form -->
-      <form id="loginForm">
+      <div id="loginForm">
         <div class="form-group">
           <label for="loginId">डिस्ट्रिब्युटर कोड किंवा मोबाईल नंबर</label>
           <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" autocomplete="username" required />
@@ -83,7 +83,7 @@
           <input type="password" id="loginPass" placeholder="पासवर्ड टाका" autocomplete="current-password" required />
         </div>
         <button type="button" id="loginBtn" class="btn" style="width:100%;">लॉगिन करा</button>
-      </form>
+      </div>
 
       <!-- Register Form -->
       <form id="registerForm" style="display:none;">
@@ -525,7 +525,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('tabLogin').addEventListener('click', function () { switchAuthTab('login'); });
       document.getElementById('tabRegister').addEventListener('click', function () { switchAuthTab('register'); });
-      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      document.getElementById('loginBtn').addEventListener('click', handleLogin);
       document.getElementById('registerForm').addEventListener('submit', handleRegister);
       document.getElementById('logoutBtn').addEventListener('click', logout);
       document.getElementById('addProdBtn').addEventListener('click', addProduct);
