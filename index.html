@@ -411,4 +411,109 @@
       const container = document.getElementById('cartItems');
       if (cart.length === 0) {
         container.innerHTML = '<p style="color:#64748b; font-size:13px;">कार्ट रिकामी आहे. यादीतून औषधे जोडा.</p>';
-        document.getElementById(
+        document.getElementById('cartTotal').textContent = '₹0.00';
+        updateUpiBox();
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map(function (c) {
+        const lineTotal = c.ptr * c.qty;
+        total += lineTotal;
+        return '<div class="cart-item"><div><div class="name">' + c.name + '</div><div class="price">₹' + c.ptr + ' x ' + c.qty + ' = ₹' + lineTotal.toFixed(2) + '</div></div><div class="qty-ctrl"><button type="button" class="qty-dec" data-id="' + c.id + '">-</button><span>' + c.qty + '</span><button type="button" class="qty-inc" data-id="' + c.id + '">+</button></div></div>';
+      }).join('');
+      document.getElementById('cartTotal').textContent = '₹' + total.toFixed(2);
+      document.querySelectorAll('.qty-dec').forEach(function (b) { b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), -1); }); });
+      document.querySelectorAll('.qty-inc').forEach(function (b) { b.addEventListener('click', function () { updateQty(this.getAttribute('data-id'), 1); }); });
+      updateUpiBox();
+    }
+
+    async function placeOrder() {
+      clearMsg('orderMsg');
+      document.getElementById('waActionBox').style.display = 'none';
+      if (cart.length === 0) {
+        showMsg('orderMsg', 'कृपया आधी कार्टमध्ये किमान एक औषध जोडा.', true);
+        return;
+      }
+      const total = getCartTotal();
+      const payMethod = getSelectedPayMethod();
+      const payRef = document.getElementById('paymentRef').value.trim();
+      const itemsCopy = cart.slice();
+
+      const payload = {
+        distributor_id: currentRetailer.distributor_id,
+        retailer_id: currentRetailer.id,
+        store_name: currentRetailer.store_name,
+        mobile: currentRetailer.mobile,
+        total_amount: total,
+        payment_method: payMethod,
+        payment_status: 'UNPAID',
+        payment_ref: payRef || null,
+        items: itemsCopy
+      };
+
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'ऑर्डर पाठवत आहे...';
+      try {
+        const res = await fetch(API_URL + '/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMsg('orderMsg', data.error || 'ऑर्डर पाठवताना एरर आला.', true);
+        } else {
+          showMsg('orderMsg', 'ऑर्डर यशस्वीरित्या प्लेस झाली! खालील बटणाने WhatsApp वर माहिती पाठवा.', false);
+          const distMob = (currentRetailer.distributor_mobile || DEFAULT_DIST_MOBILE).replace(/\D/g, '');
+          const waPhone = distMob.length === 10 ? ('91' + distMob) : distMob;
+          const itemsText = itemsCopy.map(function (i) { return '• ' + i.name + ' x' + i.qty + ' (₹' + (i.ptr * i.qty).toFixed(2) + ')'; }).join('\n');
+          const msg = '*नवीन ऑर्डर - ' + currentRetailer.store_name + '*\n' +
+            'मोबाईल: ' + (currentRetailer.mobile || '-') + '\n' +
+            '------------------------\n' +
+            itemsText + '\n' +
+            '------------------------\n' +
+            '*एकूण रक्कम: ₹' + total.toFixed(2) + '*\n' +
+            'पेमेंट पद्धत: ' + payMethod + (payRef ? ('\nUTR/Ref: ' + payRef) : '');
+          document.getElementById('waOrderBtn').href = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg);
+          document.getElementById('waActionBox').style.display = 'block';
+
+          cart = [];
+          document.getElementById('paymentRef').value = '';
+          renderCart();
+        }
+      } catch (err) {
+        showMsg('orderMsg', 'सर्व्हर एरर: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ऑर्डर प्लेस करा';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('distCodeBadge').textContent = 'डिस्ट्रिब्युटर कोड: ' + distributorCode;
+      document.getElementById('tabLogin').addEventListener('click', function () { switchAuthTab('login'); });
+      document.getElementById('tabRegister').addEventListener('click', function () { switchAuthTab('register'); });
+      document.getElementById('loginBtn').addEventListener('click', handleLogin);
+      document.getElementById('regBtn').addEventListener('click', handleRegister);
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+      document.querySelectorAll('input[name="payMethod"]').forEach(function (r) { r.addEventListener('change', updateUpiBox); });
+      document.getElementById('searchInput').addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        renderProducts(allProducts.filter(function (p) { return (p.name || '').toLowerCase().includes(q) || (p.company || '').toLowerCase().includes(q); }));
+      });
+
+      const saved = localStorage.getItem('pharma_retailer');
+      if (saved) {
+        try {
+          currentRetailer = JSON.parse(saved);
+          if (currentRetailer && currentRetailer.id) openDashboard();
+        } catch (e) {
+          localStorage.removeItem('pharma_retailer');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
