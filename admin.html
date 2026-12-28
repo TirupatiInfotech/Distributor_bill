@@ -421,14 +421,10 @@
           const cleanMobile = (o.mobile || '').replace(/\D/g, '');
           const waPhone = cleanMobile.length === 10 ? ('91' + cleanMobile) : cleanMobile;
           const waMsg = encodeURIComponent(
-            'नमस्कार ' + (o.store_name || '') + ',
-' +
-            'तुमची ऑर्डर #' + o.id + ' (' + (currentDist.name || 'Tirupati Pharma') + ') चे स्टेटस: *' + oStatus + '*
-' +
-            'एकूण रक्कम: ₹' + (o.total_amount || 0) + '
-' +
-            'पेमेंट प्रकार: ' + pMethod + ' | स्टेटस: ' + pStatus + '
-' +
+            'नमस्कार ' + (o.store_name || '') + ',\n' +
+            'तुमची ऑर्डर #' + o.id + ' (' + (currentDist.name || 'Tirupati Pharma') + ') चे स्टेटस: *' + oStatus + '*\n' +
+            'एकूण रक्कम: ₹' + (o.total_amount || 0) + '\n' +
+            'पेमेंट प्रकार: ' + pMethod + ' | स्टेटस: ' + pStatus + '\n' +
             'धन्यवाद!'
           );
           const waBtn = waPhone ? ('<a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/' + waPhone + '?text=' + waMsg + '">📲 WA</a>') : '';
@@ -444,7 +440,7 @@
             '<td><span class="badge ' + oBadgeClass + '">' + oStatus + '</span></td>' +
             '<td class="actions-cell">' +
               (pStatus !== 'PAID' ? '<button type="button" class="btn btn-success btn-sm" onclick="markPaid(' + o.id + ')">Mark Paid</button>' : '') +
-              (nextStatus ? '<button type="button" class="btn btn-sm" onclick="updateOrderStatus(' + o.id + ', '' + nextStatus + '')">' + nextStatus + '</button>' : '') +
+              (nextStatus ? '<button type="button" class="btn btn-sm" onclick="updateOrderStatus(' + o.id + ', \'' + nextStatus + '\')">' + nextStatus + '</button>' : '') +
               '<button type="button" class="btn btn-blue btn-sm" onclick="printInvoice(' + o.id + ')">🧾 Bill PDF</button>' +
               waBtn +
             '</td>' +
