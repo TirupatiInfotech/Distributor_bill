@@ -93,7 +93,7 @@
       <div id="authMsg"></div>
 
       <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)">
+      <form id="loginForm" onsubmit="handleLogin(event); return false;">
         <div class="form-group">
           <label>डिस्ट्रिब्युटर कोड किंवा मोबाईल नंबर</label>
           <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" required />
