@@ -66,30 +66,30 @@
       <p class="subtitle">डिस्ट्रिब्युटर अ‍ॅडमिन लॉगिन / नोंदणी</p>
 
       <div class="tabs">
-        <button type="button" class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">लॉगिन</button>
-        <button type="button" class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">नवीन डिस्ट्रिब्युटर नोंदणी</button>
+        <button type="button" class="tab-btn active" id="tabLogin">लॉगिन</button>
+        <button type="button" class="tab-btn" id="tabRegister">नवीन डिस्ट्रिब्युटर नोंदणी</button>
       </div>
 
       <div id="authMsg" class="msg-box"></div>
 
       <!-- Login Form -->
-      <div id="loginFormWrap">
+      <form id="loginForm">
         <div class="form-group">
           <label for="loginId">डिस्ट्रिब्युटर कोड किंवा मोबाईल नंबर</label>
-          <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" autocomplete="username" />
+          <input type="text" id="loginId" placeholder="उदा. DIST01 किंवा 9876543210" autocomplete="username" required />
         </div>
         <div class="form-group">
           <label for="loginPass">पासवर्ड</label>
-          <input type="password" id="loginPass" placeholder="पासवर्ड टाका" autocomplete="current-password" />
+          <input type="password" id="loginPass" placeholder="पासवर्ड टाका" autocomplete="current-password" required />
         </div>
-        <button type="button" id="loginBtn" onclick="handleLogin()" class="btn" style="width:100%;">लॉगिन करा</button>
-      </div>
+        <button type="submit" id="loginBtn" class="btn" style="width:100%;">लॉगिन करा</button>
+      </form>
 
       <!-- Register Form -->
-      <div id="registerFormWrap" style="display:none;">
+      <form id="registerForm" style="display:none;">
         <div class="form-group">
           <label>बिझनेस / फर्मचे नाव</label>
-          <input type="text" id="regBusiness" placeholder="उदा. Tirupati Pharma Distributors" />
+          <input type="text" id="regBusiness" placeholder="उदा. Tirupati Pharma Distributors" required />
         </div>
         <div class="form-group">
           <label>मालकाचे नाव</label>
@@ -97,7 +97,7 @@
         </div>
         <div class="form-group">
           <label>मोबाईल नंबर</label>
-          <input type="text" id="regMobile" placeholder="10 अंकी मोबाईल नंबर" />
+          <input type="text" id="regMobile" placeholder="10 अंकी मोबाईल नंबर" required />
         </div>
         <div class="form-group">
           <label>पत्ता</label>
@@ -109,14 +109,14 @@
         </div>
         <div class="form-group">
           <label>डिस्ट्रिब्युटर कोड (इंग्रजीत, स्पेसशिवाय)</label>
-          <input type="text" id="regCode" placeholder="उदा. DIST02" />
+          <input type="text" id="regCode" placeholder="उदा. DIST02" required />
         </div>
         <div class="form-group">
           <label>पासवर्ड</label>
-          <input type="password" id="regPass" placeholder="पासवर्ड सेट करा" autocomplete="new-password" />
+          <input type="password" id="regPass" placeholder="पासवर्ड सेट करा" autocomplete="new-password" required />
         </div>
-        <button type="button" id="regBtn" onclick="handleRegister()" class="btn" style="width:100%;">नोंदणी करा</button>
-      </div>
+        <button type="submit" id="regBtn" class="btn" style="width:100%;">नोंदणी करा</button>
+      </form>
     </div>
   </div>
 
@@ -127,13 +127,13 @@
         <h1 id="distBusinessTitle">Pharma Distributor</h1>
         <div class="dist-meta" id="distMetaInfo">Code: - | Mobile: -</div>
       </div>
-      <button type="button" onclick="logout()" class="btn btn-danger btn-sm">लॉगआउट</button>
+      <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">लॉगआउट</button>
     </div>
 
     <div class="nav-tabs">
-      <button type="button" class="nav-btn active" onclick="showTab('ordersTab', this)">📦 ऑर्डर्स</button>
-      <button type="button" class="nav-btn" onclick="showTab('retailersTab', this)">🏪 रिटेलर्स</button>
-      <button type="button" class="nav-btn" onclick="showTab('productsTab', this)">💊 प्रॉडक्ट्स</button>
+      <button type="button" class="nav-btn active" data-tab="ordersTab">📦 ऑर्डर्स</button>
+      <button type="button" class="nav-btn" data-tab="retailersTab">🏪 रिटेलर्स</button>
+      <button type="button" class="nav-btn" data-tab="productsTab">💊 प्रॉडक्ट्स</button>
     </div>
 
     <div class="container">
@@ -142,7 +142,7 @@
           <strong>तुमची रिटेलर पोर्टल लिंक:</strong>
           <span id="retailerPortalLink" style="color:#0f766e; word-break:break-all;"></span>
         </div>
-        <button type="button" class="btn btn-sm" onclick="copyPortalLink()">कॉपी करा</button>
+        <button type="button" id="copyLinkBtn" class="btn btn-sm">कॉपी करा</button>
       </div>
 
       <!-- Orders Tab -->
@@ -219,7 +219,7 @@
             <input type="text" id="prodScheme" placeholder="उदा. 10+1" />
           </div>
           <div class="form-group">
-            <button type="button" onclick="addProduct()" class="btn" style="width:100%;">सेव्ह करा</button>
+            <button type="button" id="addProdBtn" class="btn" style="width:100%;">सेव्ह करा</button>
           </div>
         </div>
 
@@ -267,11 +267,12 @@
       const isLogin = tab === 'login';
       document.getElementById('tabLogin').classList.toggle('active', isLogin);
       document.getElementById('tabRegister').classList.toggle('active', !isLogin);
-      document.getElementById('loginFormWrap').style.display = isLogin ? 'block' : 'none';
-      document.getElementById('registerFormWrap').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
     }
 
-    async function handleLogin() {
+    async function handleLogin(e) {
+      if (e) e.preventDefault();
       clearMsg();
       const login_id = document.getElementById('loginId').value.trim();
       const password = document.getElementById('loginPass').value.trim();
@@ -308,7 +309,8 @@
       }
     }
 
-    async function handleRegister() {
+    async function handleRegister(e) {
+      if (e) e.preventDefault();
       clearMsg();
       const payload = {
         business_name: document.getElementById('regBusiness').value.trim(),
@@ -374,21 +376,6 @@
       clearMsg();
     }
 
-    function showTab(tabId, btnEl) {
-      ['ordersTab', 'retailersTab', 'productsTab'].forEach(function (id) {
-        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
-      });
-      document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
-      btnEl.classList.add('active');
-    }
-
-    function copyPortalLink() {
-      const link = document.getElementById('retailerPortalLink').textContent;
-      navigator.clipboard.writeText(link).then(function () {
-        alert('रिटेलर लिंक कॉपी झाली!');
-      });
-    }
-
     async function loadOrders() {
       const tbody = document.getElementById('ordersTableBody');
       try {
@@ -405,13 +392,19 @@
             '<td>' + (o.mobile || '-') + '</td>' +
             '<td>₹' + (o.total_amount || 0) + '</td>' +
             '<td><span class="badge badge-' + String(o.status || 'pending').toLowerCase() + '">' + o.status + '</span></td>' +
-            '<td><select onchange="updateOrderStatus(' + o.id + ', this.value)">' +
+            '<td><select class="order-status-select" data-id="' + o.id + '">' +
               '<option value="PENDING"' + (o.status === 'PENDING' ? ' selected' : '') + '>PENDING</option>' +
               '<option value="DISPATCHED"' + (o.status === 'DISPATCHED' ? ' selected' : '') + '>DISPATCHED</option>' +
               '<option value="COMPLETED"' + (o.status === 'COMPLETED' ? ' selected' : '') + '>COMPLETED</option>' +
             '</select></td>' +
           '</tr>';
         }).join('');
+
+        document.querySelectorAll('.order-status-select').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            updateOrderStatus(this.getAttribute('data-id'), this.value);
+          });
+        });
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="6">ऑर्डर्स लोड करताना एरर आला.</td></tr>';
       }
@@ -445,12 +438,21 @@
             '<td>' + (r.drug_license_no || '-') + '</td>' +
             '<td>' + (code ? code + ' / ' + pass : '-') + '</td>' +
             '<td><span class="badge badge-' + String(r.status || 'pending').toLowerCase() + '">' + r.status + '</span></td>' +
-            '<td><button type="button" class="btn btn-sm" onclick="approveRetailer(' + r.id + ', \'' + (code || ('RET' + r.id)) + '\', \'' + (pass || '1234') + '\')">Approve</button></td>' +
+            '<td><button type="button" class="btn btn-sm approve-ret-btn" data-id="' + r.id + '" data-code="' + (code || ('RET' + r.id)) + '" data-pass="' + (pass || '1234') + '">Approve</button></td>' +
           '</tr>';
         }).join('');
+
+        document.querySelectorAll('.approve-ret-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            approveRetailer(this.getAttribute('data-id'), this.getAttribute('data-code'), this.getAttribute('data-pass'));
+          });
+        });
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="7">रिटेलर्स लोड करताना एरर आला.</td></tr>';
       }
     }
 
-    async function approveRet
+    async function approveRetailer(id, defaultCode, defaultPass) {
+      const code = prompt('रिटेलर कोड टाका:', defaultCode);
+      if (!code) return;
+      c
