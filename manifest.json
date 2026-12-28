@@ -1,7 +1,7 @@
 {
-  "name": "Tirupati Pharma B2B",
-  "short_name": "TirupatiPharma",
-  "description": "GST-compliant Pharmaceutical B2B Distributor & Retailer Portal",
+  "name": "MedBill Pro - by Tirupati Infotech",
+  "short_name": "MedBill Pro",
+  "description": "GST-compliant B2B Distributor & Retailer Billing Portal — From Tirupati Infotech",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
