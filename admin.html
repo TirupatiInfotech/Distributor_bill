@@ -312,7 +312,7 @@
       btn.disabled = true;
       btn.textContent = 'लॉगिन होत आहे...';
       try {
-        const res = await fetch(API_URL + '/api/admin/login', {
+        const res = await fetch(API_URL + '/api/distributors/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ distributor_code: login_id, login_id: login_id, password: password })
@@ -350,7 +350,7 @@
       btn.disabled = true;
       btn.textContent = 'नोंदणी होत आहे...';
       try {
-        const res = await fetch(API_URL + '/api/admin/register', {
+        const res = await fetch(API_URL + '/api/distributors/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -372,7 +372,7 @@
     function openDashboard() {
       document.getElementById('authSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
-      document.getElementById('distTitle').textContent = currentDist.name || 'Distributor Admin';
+      document.getElementById('distTitle').textContent = currentDist.business_name || currentDist.name || 'Distributor Admin';
       document.getElementById('distMeta').textContent =
         'Code: ' + currentDist.distributor_code + ' | Mobile: ' + (currentDist.mobile || '-') + ' | UPI: ' + getDistUpi();
       const base = window.location.origin + window.location.pathname.replace(/admin\.html$/i, '');
