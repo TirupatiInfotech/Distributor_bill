@@ -485,48 +485,120 @@
     }
 
     function printInvoice(orderId) {
-      const o = allOrders.find(function (x) { return String(x.id) === String(orderId); });
-      if (!o) return;
-      const items = parseItems(o.items);
-      const total = Number(o.total_amount || 0);
-      const pMethod = (o.payment_method || 'UPI').toUpperCase();
-      const pStatus = (o.payment_status || 'UNPAID').toUpperCase();
-      const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : new Date().toLocaleString('en-IN');
+  const o = allOrders.find(function (x) { return String(x.id) === String(orderId); });
+  if (!o) return;
+  const items = parseItems(o.items);
+  const total = Number(o.total_amount || 0);
+  const pMethod = (o.payment_method || 'UPI').toUpperCase();
+  const pStatus = (o.payment_status || 'UNPAID').toUpperCase();
+  const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : new Date().toLocaleString('en-IN');
 
-      const upiId = getDistUpi();
-      const upiLink = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(currentDist.name || 'Pharma Distributor') + '&am=' + total.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Order-' + o.id);
-      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(upiLink);
+  const upiId = getDistUpi();
+  const upiLink = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(currentDist.name || 'Distributor') + '&am=' + total.toFixed(2) + '&cu=INR';
+  const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(upiLink);
 
-      const rowsHtml = items.map(function (i, idx) {
-        const line = (Number(i.ptr || 0) * Number(i.qty || 0));
-        return '<tr><td>' + (idx + 1) + '</td><td>' + i.name + '</td><td style="text-align:center;">' + i.qty + '</td><td style="text-align:right;">₹' + Number(i.ptr || 0).toFixed(2) + '</td><td style="text-align:right;">₹' + line.toFixed(2) + '</td></tr>';
-      }).join('');
+  let subTotal = 0;
+  let totalDiscount = 0;
+  let totalGst = 0;
+  let grandTotal = 0;
 
-      const w = window.open('', '_blank', 'width=800,height=700');
-      w.document.write('<!DOCTYPE html><html><head><title>Invoice #' + o.id + '</title><style>' +
-        'body{font-family:Arial,sans-serif;padding:24px;color:#1e293b;}' +
-        '.hdr{display:flex;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:16px;}' +
-        '.hdr h2{color:#0f766e;margin:0;}' +
-        'table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;}' +
-        'th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}' +
-        'th{background:#f1f5f9;}' +
-        '.tot{text-align:right;font-size:16px;font-weight:bold;margin-top:14px;color:#0f766e;}' +
-        '.footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;border-top:1px dashed #94a3b8;padding-top:14px;}' +
-        '@media print{.no-print{display:none;}}' +
-      '</style></head><body>' +
-        '<div class="hdr"><div><h2>' + (currentDist.name || 'Distributor') + '</h2><div>Code: ' + currentDist.distributor_code + ' | Mob: ' + (currentDist.mobile || '-') + '</div><div>UPI ID: ' + upiId + '</div></div>' +
-        '<div style="text-align:right;"><b>TAX / ORDER INVOICE</b><div>Invoice #: ' + o.id + '</div><div>Date: ' + dateStr + '</div></div></div>' +
-        '<div><b>Billed To:</b> ' + (o.store_name || '-') + '<br>Mobile: ' + (o.mobile || '-') + '<br>Payment Mode: <b>' + pMethod + '</b> | Status: <b>' + pStatus + '</b>' + (o.payment_ref ? (' | Ref: ' + o.payment_ref) : '') + '</div>' +
-        '<table><thead><tr><th>#</th><th>Product Name</th><th style="text-align:center;">Qty</th><th style="text-align:right;">PTR</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
-        '<div class="tot">Grand Total: ₹' + total.toFixed(2) + '</div>' +
-        '<div class="footer">' +
-          '<div>' + (pStatus !== 'PAID' ? '<div><b>Scan to Pay (Zero Commission UPI):</b></div><img src="' + qrUrl + '" alt="UPI QR" style="margin-top:6px;border:1px solid #e2e8f0;padding:4px;"/>' : '<div style="color:#16a34a;font-weight:bold;font-size:18px;">✔ PAYMENT RECEIVED</div>') + '</div>' +
-          '<div style="text-align:right;"><br><br>Authorized Signatory<br><b>' + (currentDist.name || '') + '</b></div>' +
+  const rowsHtml = items.map(function (i, idx) {
+    const qty = Number(i.qty) || 0;
+    const freeQty = Number(i.free_qty) || 0;
+    const rate = Number(i.ptr || i.rate) || 0;
+    const mrp = Number(i.mrp) || 0;
+    const gstPercent = Number(i.gst_percent) || 12;
+    const discPercent = Number(i.discount_percent) || 0;
+
+    const gross = qty * rate;
+    const discAmount = (i.discount_amount !== undefined && Number(i.discount_amount) > 0)
+      ? Number(i.discount_amount)
+      : Number((gross * (discPercent / 100)).toFixed(2));
+    const taxable = Math.max(gross - discAmount, 0);
+    const gstAmt = Number((taxable * gstPercent / 100).toFixed(2));
+    const amount = Number((taxable + gstAmt).toFixed(2));
+
+    subTotal += taxable;
+    totalDiscount += discAmount;
+    totalGst += gstAmt;
+    grandTotal += amount;
+
+    const discText = discPercent > 0
+      ? discPercent + '% (₹' + discAmount.toFixed(2) + ')'
+      : '₹' + discAmount.toFixed(2);
+
+    return '<tr>' +
+      '<td>' + (idx + 1) + '</td>' +
+      '<td>' + (i.hsn_code || '3004') + '</td>' +
+      '<td>' + (i.mfg || '-') + '</td>' +
+      '<td>' + (i.name || 'Product') + '</td>' +
+      '<td>' + (i.pkg || '-') + '</td>' +
+      '<td>' + (i.batch_no || '-') + '</td>' +
+      '<td>' + (i.expiry_date || '-') + '</td>' +
+      '<td style="text-align:right;">₹' + mrp.toFixed(2) + '</td>' +
+      '<td style="text-align:center;">' + qty + '</td>' +
+      '<td style="text-align:center;">' + freeQty + '</td>' +
+      '<td style="text-align:right;">₹' + rate.toFixed(2) + '</td>' +
+      '<td style="text-align:center;">' + gstPercent + '%</td>' +
+      '<td style="text-align:right;">' + discText + '</td>' +
+      '<td style="text-align:right; font-weight:bold;">₹' + amount.toFixed(2) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  const finalTotal = grandTotal > 0 ? grandTotal : total;
+  const gstHalf = items.length > 0 ? (Number(items[0].gst_percent || 12) / 2) : 6;
+
+  const w = window.open('', '_blank');
+  w.document.write(
+    '<!DOCTYPE html><html><head><title>Invoice #' + o.id + '</title>' +
+    '<style>' +
+      'body{font-family:Arial,sans-serif;padding:16px;color:#111;font-size:12px;}' +
+      '.header{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;}' +
+      'table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px;}' +
+      'th,td{border:1px solid #444;padding:5px;}' +
+      'th{background:#f1f5f9;text-align:left;}' +
+      '.bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:14px;}' +
+      '.totals{width:280px;border-collapse:collapse;}' +
+      '.totals td{border:1px solid #444;padding:5px 8px;}' +
+      '@media print{button{display:none;}}' +
+    '</style></head><body>' +
+      '<div class="header">' +
+        '<div>' +
+          '<h2 style="margin:0;">' + (currentDist.name || 'Distributor') + '</h2>' +
+          '<p style="margin:3px 0;"><strong>Bill No:</strong> #' + o.id + ' | <strong>Date:</strong> ' + dateStr + '</p>' +
+          '<p style="margin:3px 0;"><strong>Payment:</strong> ' + pMethod + ' (' + pStatus + ')</p>' +
         '</div>' +
-        '<div class="no-print" style="margin-top:20px;text-align:center;"><button onclick="window.print()" style="padding:10px 20px;background:#0f766e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Print / Save as PDF</button></div>' +
-      '</body></html>');
-      w.document.close();
-    }
+        '<div style="text-align:right;">' +
+          '<p style="margin:3px 0;"><strong>Customer:</strong> ' + (o.store_name || '-') + '</p>' +
+          '<p style="margin:3px 0;"><strong>Mobile:</strong> ' + (o.mobile || '-') + '</p>' +
+          '<p style="margin:3px 0;"><strong>GSTIN:</strong> ' + (o.retailer_gstin || 'N/A') + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<table>' +
+        '<thead><tr>' +
+          '<th>Sr.</th><th>HSN</th><th>Mfg</th><th>Medicine</th><th>Pkg</th>' +
+          '<th>Batch</th><th>Expiry</th><th>MRP</th><th>Qty</th><th>Free</th>' +
+          '<th>Rate</th><th>GST</th><th>Disc.</th><th>Amount</th>' +
+        '</tr></thead>' +
+        '<tbody>' + (rowsHtml || '<tr><td colspan="14" style="text-align:center;">No items found</td></tr>') + '</tbody>' +
+      '</table>' +
+      '<div class="bottom">' +
+        '<div style="text-align:center;">' +
+          (pStatus !== 'PAID' ? '<img src="' + qrUrl + '" alt="UPI QR" style="width:120px;height:120px;"><p style="margin:2px 0;font-size:11px;">Scan to Pay: ' + upiId + '</p>' : '<p style="color:green;font-weight:bold;font-size:15px;">PAID</p>') +
+        '</div>' +
+        '<table class="totals">' +
+          '<tr><td>Taxable Amount</td><td style="text-align:right;">₹' + subTotal.toFixed(2) + '</td></tr>' +
+          '<tr><td>Total Discount</td><td style="text-align:right;">₹' + totalDiscount.toFixed(2) + '</td></tr>' +
+          '<tr><td>CGST (' + gstHalf + '%)</td><td style="text-align:right;">₹' + (totalGst / 2).toFixed(2) + '</td></tr>' +
+          '<tr><td>SGST (' + gstHalf + '%)</td><td style="text-align:right;">₹' + (totalGst / 2).toFixed(2) + '</td></tr>' +
+          '<tr style="font-weight:bold;background:#f1f5f9;"><td>Grand Total</td><td style="text-align:right;">₹' + finalTotal.toFixed(2) + '</td></tr>' +
+        '</table>' +
+      '</div>' +
+      '<br><button onclick="window.print()" style="padding:8px 16px;cursor:pointer;">Print / Save PDF</button>' +
+    '</body></html>'
+  );
+  w.document.close();
+}
 
     async function loadRetailers() {
       const tbody = document.getElementById('retailersTableBody');
