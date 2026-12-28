@@ -82,7 +82,7 @@
           <label for="loginPass">पासवर्ड</label>
           <input type="password" id="loginPass" placeholder="पासवर्ड टाका" autocomplete="current-password" required />
         </div>
-        <button type="submit" id="loginBtn" class="btn" style="width:100%;">लॉगिन करा</button>
+        <button type="button" id="loginBtn" class="btn" style="width:100%;">लॉगिन करा</button>
       </form>
 
       <!-- Register Form -->
@@ -244,7 +244,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> 
 
   <script>
     const API_URL = 'https://pharma-api-lilac.vercel.app';
@@ -455,4 +455,108 @@
     async function approveRetailer(id, defaultCode, defaultPass) {
       const code = prompt('रिटेलर कोड टाका:', defaultCode);
       if (!code) return;
-      c
+      const password = prompt('रिटेलर पासवर्ड टाका:', defaultPass);
+      if (!password) return;
+
+      await fetch(API_URL + '/api/admin/retailers/' + id + '/approve', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ retailer_code: code, password: password, status: 'APPROVED' })
+      });
+      loadRetailers();
+    }
+
+    async function loadProducts() {
+      const tbody = document.getElementById('productsTableBody');
+      try {
+        const res = await fetch(API_URL + '/api/products?distributor_id=' + currentDistributor.id);
+        const data = await res.json();
+        if (!data.success || data.products.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7">अजून एकही प्रॉडक्ट जोडलेले नाही.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.products.map(function (p) {
+          return '<tr>' +
+            '<td>' + p.name + '</td>' +
+            '<td>' + (p.company || '-') + '</td>' +
+            '<td>' + (p.packing || '-') + '</td>' +
+            '<td>₹' + (p.mrp || 0) + '</td>' +
+            '<td>₹' + (p.ptr || 0) + '</td>' +
+            '<td>' + (p.scheme || '-') + '</td>' +
+            '<td>' + (p.stock_status || 'IN_STOCK') + '</td>' +
+          '</tr>';
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="7">प्रॉडक्ट्स लोड करताना एरर आला.</td></tr>';
+      }
+    }
+
+    async function addProduct() {
+      const payload = {
+        name: document.getElementById('prodName').value.trim(),
+        company: document.getElementById('prodCompany').value.trim(),
+        packing: document.getElementById('prodPacking').value.trim(),
+        mrp: document.getElementById('prodMrp').value,
+        ptr: document.getElementById('prodPtr').value,
+        scheme: document.getElementById('prodScheme').value.trim(),
+        distributor_id: currentDistributor.id
+      };
+      if (!payload.name) {
+        alert('कृपया औषधाचे नाव टाका.');
+        return;
+      }
+      const res = await fetch(API_URL + '/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        ['prodName', 'prodCompany', 'prodPacking', 'prodMrp', 'prodPtr', 'prodScheme'].forEach(function (id) {
+          document.getElementById(id).value = '';
+        });
+        loadProducts();
+      } else {
+        alert(data.error || 'प्रॉडक्ट सेव्ह करताना एरर आला.');
+      }
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('tabLogin').addEventListener('click', function () { switchAuthTab('login'); });
+      document.getElementById('tabRegister').addEventListener('click', function () { switchAuthTab('register'); });
+      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      document.getElementById('registerForm').addEventListener('submit', handleRegister);
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('addProdBtn').addEventListener('click', addProduct);
+      document.getElementById('copyLinkBtn').addEventListener('click', function () {
+        const link = document.getElementById('retailerPortalLink').textContent;
+        navigator.clipboard.writeText(link).then(function () { alert('रिटेलर लिंक कॉपी झाली!'); });
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = this.getAttribute('data-tab');
+          ['ordersTab', 'retailersTab', 'productsTab'].forEach(function (id) {
+            document.getElementById(id).style.display = id === targetId ? 'block' : 'none';
+          });
+          document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+
+      const saved = localStorage.getItem('pharma_distributor');
+      if (saved) {
+        try {
+          currentDistributor = JSON.parse(saved);
+          if (currentDistributor && currentDistributor.id) {
+            openDashboard();
+          }
+        } catch (e) {
+          localStorage.removeItem('pharma_distributor');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
